@@ -37,7 +37,7 @@ src/
 ## Installation
 
 ```bash
-git clone https://github.com/TON-USERNAME/yamoh-frontend.git
+git clone https://github.com/tcl14/yamoh-frontend.git
 cd yamoh-frontend
 npm install
 ```
