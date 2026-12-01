@@ -1,7 +1,40 @@
 :root {
-  --color-background: #f8fafc;
-  --color-foreground: #172033;
-  --color-muted: #64748b;
-  --color-border: #e6eaf0;
-  --color-primary: #111827;
+  /* Brand */
+  --color-primary: #9e3154;
+  --color-primary-hover: #7e2442;
+  --color-primary-soft: #f8e8ed;
+
+  /* Background */
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #fff8f6;
+
+  /* Text */
+  --color-text-primary: #2d2630;
+  --color-text-secondary: #6f666d;
+  --color-text-muted: #9b9297;
+
+  /* Borders */
+  --color-border: #eee2e7;
+
+  /* Feedback */
+  --color-success: #2e7d5b;
+  --color-error: #c93746;
+  --color-warning: #b78122;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(36, 27, 32, 0.05);
+  --shadow-md: 0 12px 32px rgba(36, 27, 32, 0.08);
+
+  /* Layout */
+  --container-width: 1200px;
+
+  /* Typography */
+  --font-family: Inter, system-ui, sans-serif;
 }
