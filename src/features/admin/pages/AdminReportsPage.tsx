@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AdminHeader from "../components/AdminHeader";
+import {
+  adminContentClassName,
+  adminPageClassName,
+  appFooterClassName,
+  outlineButtonClassName,
+} from "../../../components/ui/tailwind";
 
 const reports = [
   { id: "R-001", title: "Harcèlement", status: "À traiter" },
@@ -12,22 +18,22 @@ export default function AdminReportsPage() {
   const [status, setStatus] = useState("À traiter");
 
   return (
-    <main className="admin-page">
+    <main className={adminPageClassName}>
       <AdminHeader />
-      <div className="admin-content">
-        <Link to="/admin" className="outline-button admin-back">← Tableau de bord</Link>
-        <h1>Signalements</h1>
-        <p className="app-subtitle">Espace réservé · Accès et décisions journalisés</p>
-        <label className="admin-filter">Filtrer les signalements
-          <select value={status} onChange={(event) => setStatus(event.target.value)}>
+      <div className={adminContentClassName}>
+        <Link to="/admin" className={`${outlineButtonClassName} mb-[18px] text-[0.72rem]`}>← Tableau de bord</Link>
+        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Signalements</h1>
+        <p className="mb-[22px] text-[0.82rem] text-[#746b71]">Espace réservé · Accès et décisions journalisés</p>
+        <label className="my-[18px] block max-w-[1100px] text-[0.68rem] font-bold text-[#342c31]">Filtrer les signalements
+          <select className="mt-[7px] h-12 w-full rounded-lg border border-[#e1dadd] bg-white px-3 text-[#71676c]" value={status} onChange={(event) => setStatus(event.target.value)}>
             <option>À traiter</option><option>En revue</option><option>Clos</option>
           </select>
         </label>
-        <section className="report-list">
+        <section className="max-w-[1100px] rounded-xl border border-[#eee3e7] bg-white p-4">
           {reports.filter((report) => status === "Clos" ? false : report.status === status).map((report) => (
-            <article key={report.id}>
-              <div><strong>{report.id} · {report.title}</strong><p>{report.status}</p></div>
-              <Link to={`/admin/reports/${report.id}`} className="outline-button">Examiner le dossier</Link>
+            <article className="flex min-h-[92px] items-center justify-between border-b border-[#f1e9ec] py-3 last:border-b-0 max-[601px]:flex-col max-[601px]:items-start" key={report.id}>
+              <div><strong className="text-[0.82rem] text-[#342c31]">{report.id} · {report.title}</strong><p className="text-[0.64rem] text-[#746b71]">{report.status}</p></div>
+              <Link to={`/admin/reports/${report.id}`} className={outlineButtonClassName}>Examiner le dossier</Link>
             </article>
           ))}
           {reports.filter((report) => status === "Clos" ? false : report.status === status).length === 0 && (
@@ -35,7 +41,7 @@ export default function AdminReportsPage() {
           )}
         </section>
       </div>
-      <footer className="app-footer">YAMOH · Des rencontres qui ont du sens. 21 ans et plus.</footer>
+      <footer className={appFooterClassName}>YAMOH · Des rencontres qui ont du sens. 21 ans et plus.</footer>
     </main>
   );
 }

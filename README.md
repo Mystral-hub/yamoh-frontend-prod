@@ -29,7 +29,8 @@ Ce dépôt contient les écrans publics, le parcours d'inscription et d'onboardi
 - TanStack Query
 - Axios
 - Lucide React
-- CSS personnalisé
+- Tailwind CSS 4 avec plugin Vite
+- Tokens de marque CSS pour les couleurs, la typographie, les rayons et les ombres
 
 ## Backend
 
@@ -52,6 +53,8 @@ git clone https://github.com/tcl14/yamoh-frontend.git
 cd yamoh-frontend
 npm install
 ```
+
+Tailwind CSS est intégré globalement avec son plugin Vite et utilisé pour les interfaces de l'application. Les couleurs, la typographie, les rayons et les ombres de la marque sont exposés comme tokens Tailwind dans `src/styles/variables.css`. `src/styles/globals.css` contient uniquement les styles de base partagés.
 
 ## Configuration
 

@@ -13,19 +13,19 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="auth-field">
-        <label htmlFor="login-email">Email</label>
-        <input id="login-email" name="email" type="email" placeholder="claire@email.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+      <div className="flex flex-col gap-[7px]">
+        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="login-email">Email</label>
+        <input className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-[14px] text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="login-email" name="email" type="email" placeholder="claire@email.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
       </div>
-      <div className="auth-field">
-        <label htmlFor="login-password">Mot de passe</label>
-        <PasswordInput id="login-password" name="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+      <div className="flex flex-col gap-[7px]">
+        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="login-password">Mot de passe</label>
+        <PasswordInput className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-[14px] text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="login-password" name="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
       </div>
-      <button type="button" className="forgot-link">Mot de passe oublié ?</button>
+      <button type="button" className="-mt-0.5 self-start rounded-lg border border-[#eadde2] bg-white px-[14px] py-[9px] text-[0.78rem] text-[#87223f]">Mot de passe oublié ?</button>
 
-      {error && <p role="alert">{error}</p>}
-      <button type="submit" disabled={isLoading}>
+      {error && <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
+      <button className="min-h-[42px] self-start rounded-lg bg-[#87223f] px-[18px] text-[0.78rem] font-bold text-white transition-colors hover:bg-[#6e1b34] disabled:cursor-not-allowed disabled:opacity-65" type="submit" disabled={isLoading}>
         {isLoading ? "Connexion..." : "Se connecter"}
       </button>
     </form>

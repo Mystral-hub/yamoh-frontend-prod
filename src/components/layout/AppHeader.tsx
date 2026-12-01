@@ -3,32 +3,34 @@ import { Heart, Settings, Bell, Compass, Users, MessageCircle, User } from "luci
 
 export default function AppHeader() {
   const itemClass = ({ isActive }: { isActive: boolean }) =>
-    `app-nav-item${isActive ? " active" : ""}`;
+    `inline-flex min-h-[38px] min-w-max items-center justify-center gap-1.5 rounded-lg border border-[#eadde2] bg-white px-3 text-[0.76rem] font-semibold text-yamoh-primary transition-colors hover:bg-yamoh-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yamoh-primary/30 ${
+      isActive ? "bg-yamoh-primary-soft" : ""
+    }`;
 
   return (
-    <header className="app-header">
-      <Link to="/discovery" className="brand app-brand">
+    <header className="grid h-[76px] grid-cols-[230px_1fr_auto] items-center border-b border-[#eee6e9] bg-white px-7 max-[901px]:h-auto max-[901px]:min-h-[76px] max-[901px]:grid-cols-[1fr_auto] max-[601px]:h-[122px] max-[601px]:px-4 max-[601px]:py-3">
+      <Link to="/discovery" className="inline-flex items-center gap-[10px] text-[1.15rem] font-extrabold tracking-[-0.04em] text-yamoh-primary">
         <Heart size={21} fill="currentColor" />
         <span>YAMOH</span>
       </Link>
 
-      <nav className="app-main-nav" aria-label="Navigation principale">
+      <nav className="flex items-center justify-center gap-[10px] max-[901px]:col-span-full max-[901px]:row-start-2 max-[901px]:justify-start max-[601px]:w-full max-[601px]:overflow-x-auto" aria-label="Navigation principale">
         <NavLink to="/discovery" className={itemClass}>Découvrir</NavLink>
         <NavLink to="/connections" className={itemClass}>Connexions</NavLink>
         <NavLink to="/messages" className={itemClass}>Messages</NavLink>
         <NavLink to="/profile" className={itemClass}>Mon profil</NavLink>
       </nav>
 
-      <nav className="app-secondary-nav" aria-label="Navigation secondaire">
-        <Link to="/settings" className="app-nav-item settings-link"><Settings size={15} /> Paramètres</Link>
-        <Link to="/notifications" className="app-nav-item notifications-link"><Bell size={15} /> Notifications</Link>
+      <nav className="flex items-center justify-self-end gap-[10px] max-[901px]:col-start-2 max-[901px]:row-start-1" aria-label="Navigation secondaire">
+        <Link to="/settings" className="inline-flex min-h-[38px] min-w-max items-center justify-center gap-1.5 rounded-lg border border-[#eadde2] bg-white px-3 text-[0.76rem] font-semibold text-yamoh-primary transition-colors hover:bg-yamoh-primary-soft max-[601px]:hidden"><Settings size={15} /> Paramètres</Link>
+        <Link to="/notifications" className="inline-flex min-h-[38px] min-w-max items-center justify-center gap-1.5 rounded-lg border border-[#eadde2] bg-white px-3 text-[0.76rem] font-semibold text-yamoh-primary transition-colors hover:bg-yamoh-primary-soft"><Bell size={15} /> Notifications</Link>
       </nav>
-      <nav className="app-mobile-nav" aria-label="Navigation mobile">
-        <NavLink to="/discovery" className={itemClass}><Compass size={20} /><span>Découvrir</span></NavLink>
-        <NavLink to="/connections" className={itemClass}><Users size={20} /><span>Connexions</span></NavLink>
-        <NavLink to="/messages" className={itemClass}><MessageCircle size={20} /><span>Messages</span></NavLink>
-        <NavLink to="/notifications" className={itemClass}><Bell size={20} /><span>Alertes</span></NavLink>
-        <NavLink to="/profile" className={itemClass}><User size={20} /><span>Profil</span></NavLink>
+      <nav className="fixed bottom-0 left-0 right-0 z-[100] hidden h-[74px] grid-cols-5 border-t border-[#eadde2] bg-white max-[601px]:grid" aria-label="Navigation mobile">
+        <NavLink to="/discovery" className={({ isActive }) => `${itemClass({ isActive })} min-h-[74px] flex-col gap-[3px] rounded-none border-0 px-[2px] pb-[6px] pt-2 text-[0.58rem]`}><Compass size={20} /><span className="leading-none">Découvrir</span></NavLink>
+        <NavLink to="/connections" className={({ isActive }) => `${itemClass({ isActive })} min-h-[74px] flex-col gap-[3px] rounded-none border-0 px-[2px] pb-[6px] pt-2 text-[0.58rem]`}><Users size={20} /><span className="leading-none">Connexions</span></NavLink>
+        <NavLink to="/messages" className={({ isActive }) => `${itemClass({ isActive })} min-h-[74px] flex-col gap-[3px] rounded-none border-0 px-[2px] pb-[6px] pt-2 text-[0.58rem]`}><MessageCircle size={20} /><span className="leading-none">Messages</span></NavLink>
+        <NavLink to="/notifications" className={({ isActive }) => `${itemClass({ isActive })} min-h-[74px] flex-col gap-[3px] rounded-none border-0 px-[2px] pb-[6px] pt-2 text-[0.58rem]`}><Bell size={20} /><span className="leading-none">Alertes</span></NavLink>
+        <NavLink to="/profile" className={({ isActive }) => `${itemClass({ isActive })} min-h-[74px] flex-col gap-[3px] rounded-none border-0 px-[2px] pb-[6px] pt-2 text-[0.58rem]`}><User size={20} /><span className="leading-none">Profil</span></NavLink>
       </nav>
     </header>
   );

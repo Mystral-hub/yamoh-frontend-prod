@@ -38,3 +38,26 @@
   /* Typography */
   --font-family: Inter, system-ui, sans-serif;
 }
+
+@theme inline {
+  --color-yamoh-primary: var(--color-primary);
+  --color-yamoh-primary-hover: var(--color-primary-hover);
+  --color-yamoh-primary-soft: var(--color-primary-soft);
+  --color-yamoh-background: var(--color-background);
+  --color-yamoh-surface: var(--color-surface);
+  --color-yamoh-surface-secondary: var(--color-surface-secondary);
+  --color-yamoh-text-primary: var(--color-text-primary);
+  --color-yamoh-text-secondary: var(--color-text-secondary);
+  --color-yamoh-text-muted: var(--color-text-muted);
+  --color-yamoh-border: var(--color-border);
+  --color-yamoh-success: var(--color-success);
+  --color-yamoh-error: var(--color-error);
+  --color-yamoh-warning: var(--color-warning);
+  --font-yamoh: var(--font-family);
+  --radius-yamoh-sm: var(--radius-sm);
+  --radius-yamoh-md: var(--radius-md);
+  --radius-yamoh-lg: var(--radius-lg);
+  --radius-yamoh-xl: var(--radius-xl);
+  --shadow-yamoh-sm: var(--shadow-sm);
+  --shadow-yamoh-md: var(--shadow-md);
+}
