@@ -4,6 +4,8 @@ export const authStorageKeys = {
   refreshToken: "auth_refresh_token",
 } as const;
 
+export const authSessionChangedEvent = "auth:session-changed";
+
 export const storage = {
   get(key: string): string | null {
     return localStorage.getItem(key);

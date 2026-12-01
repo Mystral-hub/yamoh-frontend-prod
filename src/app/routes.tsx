@@ -22,6 +22,7 @@ import AdminReportsPage from "../features/admin/pages/AdminReportsPage";
 import AdminReportDetailPage from "../features/admin/pages/AdminReportDetailPage";
 import AdminUsersPage from "../features/admin/pages/AdminUsersPage";
 import AdminVerificationsPage from "../features/admin/pages/AdminVerificationsPage";
+import { RequireAuth, RequireRole } from "./guards/RouteGuards";
 
 export const router = createBrowserRouter([
   {
@@ -37,68 +38,78 @@ export const router = createBrowserRouter([
     element: <SignupPage />,
   },
   {
-    path: "/onboarding/identity",
-    element: <IdentityPage />,
-  },
-  {
-    path: "/onboarding/preferences",
-    element: <PreferencesPage />,
-  },
-  {
-    path: "/onboarding/presentation",
-    element: <PresentationPage />,
-  },
-  {
-    path: "/discovery",
-    element: <DiscoveryPage />,
-  },
-  {
-    path: "/profile",
-    element: <ProfilePage />,
-  },
-  {
-    path: "/profile/:id",
-    element: <ProfilePage />,
-  },
-  {
-    path: "/connections",
-    element: <ConnectionsPage />,
-  },
-  {
-    path: "/messages",
-    element: <MessagesPage />,
-  },
-  {
-    path: "/notifications",
-    element: <NotificationsPage />,
-  },
-  {
-    path: "/settings",
-    element: <SettingsPage />,
-  },
-  {
-    path: "/security",
-    element: <SecurityPage />,
-  },
-  {
-    path: "/admin",
-    element: <AdminDashboardPage />,
-  },
-  {
-    path: "/admin/reports",
-    element: <AdminReportsPage />,
-  },
-  {
-    path: "/admin/reports/:id",
-    element: <AdminReportDetailPage />,
-  },
-  {
-    path: "/admin/users",
-    element: <AdminUsersPage />,
-  },
-  {
-    path: "/admin/verifications",
-    element: <AdminVerificationsPage />,
+    element: <RequireAuth />,
+    children: [
+      {
+        path: "/onboarding/identity",
+        element: <IdentityPage />,
+      },
+      {
+        path: "/onboarding/preferences",
+        element: <PreferencesPage />,
+      },
+      {
+        path: "/onboarding/presentation",
+        element: <PresentationPage />,
+      },
+      {
+        path: "/discovery",
+        element: <DiscoveryPage />,
+      },
+      {
+        path: "/profile",
+        element: <ProfilePage />,
+      },
+      {
+        path: "/profile/:id",
+        element: <ProfilePage />,
+      },
+      {
+        path: "/connections",
+        element: <ConnectionsPage />,
+      },
+      {
+        path: "/messages",
+        element: <MessagesPage />,
+      },
+      {
+        path: "/notifications",
+        element: <NotificationsPage />,
+      },
+      {
+        path: "/settings",
+        element: <SettingsPage />,
+      },
+      {
+        path: "/security",
+        element: <SecurityPage />,
+      },
+      {
+        element: <RequireRole role="admin" />,
+        children: [
+          {
+            path: "/admin",
+            element: <AdminDashboardPage />,
+          },
+          {
+            path: "/admin/reports",
+            element: <AdminReportsPage />,
+          },
+          {
+            path: "/admin/reports/:id",
+            element: <AdminReportDetailPage />,
+          },
+          {
+            path: "/admin/users",
+            element: <AdminUsersPage />,
+          },
+          {
+            path: "/admin/verifications",
+            element: <AdminVerificationsPage />,
+          },
+        ],
+      },
+    ],
   },
   {
     path: "*",
