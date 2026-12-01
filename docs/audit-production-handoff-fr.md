@@ -1,8 +1,8 @@
 # YAMOH — Audit des travaux restants avant mise en production
 
-**Destinataire :** Mystral, Lead Developer Backend  
-**Date :** 1 décembre 2026  
-**Décision à ce stade :** **NO-GO production**  
+**Destinataire :** Mystral, Lead Developer Backend
+**Date :** 1 décembre 2026
+**Décision à ce stade :** **NO-GO production**
 **Objectif :** cadrer les travaux backend, frontend, données, sécurité, tests et exploitation à terminer ou à valider avant d'ouvrir YAMOH aux utilisateurs.
 
 ## 1. Résumé exécutif
