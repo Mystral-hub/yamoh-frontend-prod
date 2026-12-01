@@ -1,38 +1,49 @@
-# YAMOH — Frontend
+# YAMOH - Frontend
 
-**YAMOH** is a web platform designed to facilitate meaningful connections between singles through an affinity-based matching experience.
+Frontend React et TypeScript de YAMOH, une plateforme de rencontres basée sur les affinités, destinée dans un premier temps aux utilisateurs de Douala.
 
-## Project
+Ce dépôt contient les écrans publics, le parcours d'inscription et d'onboarding, les écrans principaux de l'application et les vues d'administration.
 
-YAMOH aims to offer a simple, accessible and intuitive platform for discovering compatible profiles and building connections.
+## Fonctionnalités
 
-## Frontend Stack
+- Pages publiques : Landing, Connexion et Inscription
+- Onboarding : identité, préférences et présentation
+- Découverte et consultation des profils
+- Gestion des demandes de connexion
+- Messagerie textuelle
+- Notifications
+- Paramètres et sécurité
+- Tableau de bord administrateur
+- Responsive Desktop, tablette et mobile
+- Application web progressive avec manifeste et service worker
 
-- React
+## Technologies
+
+- React 18
 - TypeScript
 - Vite
-- Tailwind CSS
 - React Router
-- REST API integration with NestJS
+- React Hook Form
+- Zod
+- Zustand
+- TanStack Query
+- Axios
+- Lucide React
+- CSS personnalisé
 
-## Architecture
+## Backend
 
-The frontend follows a feature-based architecture to facilitate scalability, collaboration and maintainability.
+Le frontend communique avec une API REST NestJS :
 
-```text
-src/
-├── app/
-├── assets/
-├── components/
-├── features/
-├── pages/
-├── services/
-├── hooks/
-├── types/
-├── utils/
-├── constants/
-└── styles/
-```
+- API : https://yamoh-backend-production.up.railway.app/api
+- Documentation Swagger : https://yamoh-backend-production.up.railway.app/api/docs
+
+Les endpoints disponibles doivent être vérifiés dans Swagger avant toute nouvelle intégration. Les fonctionnalités Discovery, Messagerie et Administration disposent actuellement d'écrans structurés mais peuvent encore être isolées en attendant les endpoints correspondants du backend.
+
+## Prérequis
+
+- Node.js 18 ou une version récente
+- npm
 
 ## Installation
 
@@ -42,29 +53,138 @@ cd yamoh-frontend
 npm install
 ```
 
-## Development
+## Configuration
+
+Copiez `.env.example` vers les fichiers d'environnement adaptés :
+
+```bash
+cp .env.example .env.development
+cp .env.example .env.production
+```
+
+Configurez l'adresse du backend :
+
+```env
+VITE_API_BASE_URL=https://yamoh-backend-production.up.railway.app/api
+```
+
+Ne commitez jamais les valeurs sensibles ou les fichiers `.env` locaux.
+
+## Démarrage
 
 ```bash
 npm run dev
 ```
 
-## Build
+L'application est ensuite disponible à l'adresse indiquée par Vite, généralement `http://localhost:5173`.
+
+## Build de production
 
 ```bash
 npm run build
+npm run preview
 ```
 
-## Collaboration
+Le dossier de sortie est `dist/`.
 
-- `main` is the stable branch.
-- Feature development must be done on dedicated branches.
-- Pull Requests are used to integrate changes.
-- Pull Requests should be reviewed before merging.
+## Routes principales
 
-## Project Status
+| Route | Écran |
+|---|---|
+| `/` | Landing |
+| `/login` | Connexion |
+| `/signup` | Inscription |
+| `/onboarding/identity` | Identité |
+| `/onboarding/preferences` | Préférences |
+| `/onboarding/presentation` | Présentation |
+| `/discovery` | Découverte |
+| `/profile` | Mon profil |
+| `/profile/:id` | Profil d'un membre |
+| `/connections` | Connexions |
+| `/messages` | Messagerie |
+| `/notifications` | Notifications |
+| `/settings` | Paramètres |
+| `/security` | Sécurité |
+| `/admin` | Tableau de bord administrateur |
+| `/admin/reports` | Signalements |
+| `/admin/reports/:id` | Dossier de signalement |
+| `/admin/users` | Utilisateurs |
+| `/admin/verifications` | Vérifications d'identité |
 
-Currently in the design and frontend development preparation phase.
+## Structure
 
----
+```text
+src/
+├── app/
+│   ├── App.tsx
+│   └── routes.tsx
+├── assets/
+├── components/
+│   └── layout/
+├── features/
+│   ├── admin/
+│   ├── auth/
+│   ├── connections/
+│   ├── discovery/
+│   ├── onboarding/
+│   ├── profile/
+│   └── settings/
+├── pages/
+├── services/
+│   ├── api/
+│   └── storage/
+└── styles/
+    ├── globals.css
+    └── variables.css
+```
 
-YAMOH Project — Software Engineering Team
+## Variables d'environnement
+
+| Variable | Description |
+|---|---|
+| `VITE_API_BASE_URL` | URL de base du backend NestJS |
+
+## Collaboration Git
+
+- `main` contient la version stable.
+- Les développements doivent être réalisés sur une branche dédiée.
+- Exemple :
+
+```bash
+git switch -c feature/nom-de-la-fonctionnalite
+git add .
+git commit -m "feat: ajout de la fonctionnalité"
+git push origin feature/nom-de-la-fonctionnalite
+```
+
+- Une Pull Request vers `main` est requise pour l'intégration.
+- Exécuter `npm run build` avant chaque soumission.
+
+## Validation
+
+Le projet doit être vérifié avec :
+
+```bash
+npm run build
+npm run dev
+```
+
+Les captures Desktop, tablette et mobile doivent être comparées visuellement aux maquettes Figma avant toute validation UI finale.
+
+## État du projet
+
+- Pages publiques : implémentées
+- Onboarding : implémenté
+- Découverte : implémentée
+- Profils : implémentés
+- Connexions : implémentées
+- Messagerie : implémentée
+- Notifications : implémentées
+- Paramètres : implémentés
+- Sécurité : implémentée
+- Administration : implémentée
+- Intégration backend complète : en attente selon les endpoints disponibles
+
+## Licence
+
+Projet YAMOH — usage interne de l'équipe de développement.
