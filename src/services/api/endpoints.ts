@@ -1,7 +1,27 @@
 export const endpoints = {
-  auth: "/auth",
-  profile: "/profile",
-  discovery: "/discovery",
-  matching: "/matching",
-  connections: "/connections",
+  health: "/health",
+
+  auth: {
+    signup: "/auth/signup",
+    login: "/auth/login",
+    refresh: "/auth/refresh",
+    logout: "/auth/logout",
+    me: "/auth/me",
+  },
+
+  profile: {
+    root: "/profile",
+  },
+
+  discovery: {
+    root: "/discovery",
+  },
+
+  matching: {
+    root: "/matching",
+  },
+
+  connections: {
+    root: "/connections",
+  },
 } as const;
