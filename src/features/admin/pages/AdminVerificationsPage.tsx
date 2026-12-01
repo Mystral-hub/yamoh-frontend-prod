@@ -22,18 +22,18 @@ export default function AdminVerificationsPage() {
     <main className={adminPageClassName}>
       <AdminHeader />
       <div className={adminContentClassName}>
-        <a href="/admin" className={`${outlineButtonClassName} mb-[18px] text-[0.72rem]`}>← Tableau de bord</a>
+        <a href="/admin" className={`${outlineButtonClassName} mb-4.5 text-[0.72rem]`}>← Tableau de bord</a>
         <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Vérifications d’identité</h1>
-        <p className="mb-[22px] text-[0.82rem] text-[#746b71]">Espace réservé · Accès et décisions journalisés</p>
+        <p className="mb-5.5 text-[0.82rem] text-[#746b71]">Espace réservé · Accès et décisions journalisés</p>
         <strong className="my-4 block text-[0.78rem] text-yamoh-primary">8 demandes en attente</strong>
-        <section className="max-w-[1100px] rounded-xl border border-[#eee3e7] bg-white p-4">
+        <section className="max-w-275 rounded-xl border border-[#eee3e7] bg-white p-4">
           {verifications.map((item) => (
-            <article className="min-h-[190px] border-b border-[#f1e9ec] py-3 last:border-b-0" key={item.id}>
+            <article className="min-h-47.5 border-b border-[#f1e9ec] py-3 last:border-b-0" key={item.id}>
               <h2 className="mb-1 text-[0.82rem] text-yamoh-primary">{item.id} · Demande de vérification</h2>
               <p className="text-[0.64rem] text-[#746b71]">{item.description}</p>
               <label className="mb-3 mt-3 block text-[0.68rem] font-bold text-[#342c31]">Motif de décision
                 <input
-                  className={`${appInputClassName} mt-[7px] h-12 px-3`}
+                  className={`${appInputClassName} mt-1.75 h-12 px-3`}
                   value={notes[item.id] ?? ""}
                   onChange={(event) => setNotes((current) => ({ ...current, [item.id]: event.target.value }))}
                   placeholder="Document visible et informations concordantes"
