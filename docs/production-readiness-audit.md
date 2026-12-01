@@ -7,6 +7,9 @@ The backend was inspected read-only from `Mystral-hub/yamoh-backend` at commit
 `dcc1b793fe8bdd8d5207804657898c18f0e078ee`. No production database, deployment
 configuration, or backend checkout was available for runtime verification.
 
+The prioritized handoff checklist is in
+[audit-production-handoff-fr.md](./audit-production-handoff-fr.md).
+
 ## Confirmed findings
 
 ### Frontend
