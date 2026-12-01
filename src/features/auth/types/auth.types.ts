@@ -1,7 +1,13 @@
 export interface AuthUser {
   id: string;
-  email: string;
-  name?: string;
+  email: string | null;
+  role: "user" | "admin";
+}
+
+export interface AuthSession {
+  accessToken: string;
+  refreshToken: string;
+  expiresAt: number | null;
 }
 
 export interface LoginCredentials {
@@ -9,13 +15,18 @@ export interface LoginCredentials {
   password: string;
 }
 
+export type UserSex = "FEMALE" | "MALE";
+
 export interface SignupCredentials {
-  name?: string;
   email: string;
   password: string;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
+  sex: UserSex;
 }
 
 export interface AuthResponse {
   user: AuthUser;
-  token: string;
+  session: AuthSession;
 }

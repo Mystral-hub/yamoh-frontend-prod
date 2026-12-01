@@ -1,3 +1,9 @@
+export const authStorageKeys = {
+  user: "auth_user",
+  accessToken: "auth_token",
+  refreshToken: "auth_refresh_token",
+} as const;
+
 export const storage = {
   get(key: string): string | null {
     return localStorage.getItem(key);

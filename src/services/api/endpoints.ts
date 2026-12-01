@@ -10,7 +10,7 @@ export const endpoints = {
   },
 
   profile: {
-    root: "/profile",
+    root: "/profiles/me",
   },
 
   discovery: {

@@ -39,7 +39,7 @@ Le frontend communique avec une API REST NestJS :
 - API : https://yamoh-backend-production.up.railway.app/api
 - Documentation Swagger : https://yamoh-backend-production.up.railway.app/api/docs
 
-Les endpoints disponibles doivent être vérifiés dans Swagger avant toute nouvelle intégration. Les fonctionnalités Discovery, Messagerie et Administration disposent actuellement d'écrans structurés mais peuvent encore être isolées en attendant les endpoints correspondants du backend.
+L'inscription, la connexion, la déconnexion et le renouvellement des sessions utilisent les contrats `auth` de l'API. Les profils utilisent `/profiles/me`. Les fonctionnalités Discovery, Messagerie et Administration disposent actuellement d'écrans structurés mais attendent les endpoints correspondants du backend.
 
 ## Prérequis
 
@@ -186,6 +186,7 @@ Les captures Desktop, tablette et mobile doivent être comparées visuellement a
 - Paramètres : implémentés
 - Sécurité : implémentée
 - Administration : implémentée
+- Authentification et session : intégrées à l'API
 - Intégration backend complète : en attente selon les endpoints disponibles
 
 ## Licence

@@ -1,15 +1,22 @@
 import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import PasswordInput from "./PasswordInput";
 
 export default function LoginForm() {
+  const navigate = useNavigate();
   const { login, isLoading, error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await login({ email, password });
+    try {
+      await login({ email, password });
+      navigate("/discovery", { replace: true });
+    } catch {
+      return;
+    }
   }
 
   return (

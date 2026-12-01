@@ -1,29 +1,37 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { authService } from "../services/authService";
-import { storage } from "../../../services/storage";
+import { authStorageKeys, storage } from "../../../services/storage";
 import type {
   AuthUser,
   LoginCredentials,
   SignupCredentials,
 } from "../types/auth.types";
 
-const authUserKey = "auth_user";
-const authTokenKey = "auth_token";
-
 export function useAuth() {
   const [user, setUser] = useState<AuthUser | null>(() => {
-    const savedUser = storage.get(authUserKey);
+    const savedUser = storage.get(authStorageKeys.user);
     if (!savedUser) return null;
 
     try {
       return JSON.parse(savedUser) as AuthUser;
     } catch {
-      storage.remove(authUserKey);
+      storage.remove(authStorageKeys.user);
       return null;
     }
   });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    function handleSessionExpired() {
+      setUser(null);
+      setError("Votre session a expiré. Veuillez vous reconnecter.");
+    }
+
+    window.addEventListener("auth:session-expired", handleSessionExpired);
+    return () =>
+      window.removeEventListener("auth:session-expired", handleSessionExpired);
+  }, []);
 
   async function login(credentials: LoginCredentials) {
     setIsLoading(true);
@@ -31,8 +39,9 @@ export function useAuth() {
 
     try {
       const response = await authService.login(credentials);
-      storage.set(authUserKey, JSON.stringify(response.user));
-      storage.set(authTokenKey, response.token);
+      storage.set(authStorageKeys.user, JSON.stringify(response.user));
+      storage.set(authStorageKeys.accessToken, response.session.accessToken);
+      storage.set(authStorageKeys.refreshToken, response.session.refreshToken);
       setUser(response.user);
       return response.user;
     } catch (caughtError) {
@@ -53,8 +62,9 @@ export function useAuth() {
 
     try {
       const response = await authService.signup(credentials);
-      storage.set(authUserKey, JSON.stringify(response.user));
-      storage.set(authTokenKey, response.token);
+      storage.set(authStorageKeys.user, JSON.stringify(response.user));
+      storage.set(authStorageKeys.accessToken, response.session.accessToken);
+      storage.set(authStorageKeys.refreshToken, response.session.refreshToken);
       setUser(response.user);
       return response.user;
     } catch (caughtError) {
@@ -76,8 +86,9 @@ export function useAuth() {
     try {
       await authService.logout();
     } finally {
-      storage.remove(authUserKey);
-      storage.remove(authTokenKey);
+      storage.remove(authStorageKeys.user);
+      storage.remove(authStorageKeys.accessToken);
+      storage.remove(authStorageKeys.refreshToken);
       setUser(null);
       setIsLoading(false);
     }
