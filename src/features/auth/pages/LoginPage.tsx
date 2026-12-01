@@ -1,46 +1,33 @@
 import { Link } from "react-router-dom";
-import { Heart, ArrowLeft } from "lucide-react";
+import { Heart } from "lucide-react";
 
 import LoginForm from "../components/LoginForm";
 
 export default function LoginPage() {
   return (
     <main className="auth-page">
-      <div className="auth-shell">
-        <Link to="/" className="auth-back">
-          <ArrowLeft size={18} />
-          Retour à l'accueil
-        </Link>
-
-        <section className="auth-card">
-          <Link to="/" className="auth-brand">
-            <Heart size={24} fill="currentColor" />
-            <span>YAMOH</span>
-          </Link>
-
-          <div className="auth-heading">
-            <h1>Bienvenue de nouveau.</h1>
-
-            <p>
-              Connectez-vous pour retrouver votre espace YAMOH.
-            </p>
-          </div>
-
+      <header className="auth-site-header">
+        <div className="auth-header-inner">
+          <Link to="/" className="brand"><Heart size={22} fill="currentColor" /><span>YAMOH</span></Link>
+          <nav><a href="/#comment-ca-marche">Comment ça marche</a><a href="/#securite">Sécurité</a></nav>
+          <Link to="/signup" className="button button-secondary button-sm">Créer un compte</Link>
+        </div>
+      </header>
+      <div className="auth-layout">
+        <aside className="auth-story">
+          <img src="/yamoh-couple.jpg" alt="Rencontre autour d'un café" />
+          <h2>Des rencontres qui<br />ont du sens.</h2>
+          <p>Un premier pas simple, une rencontre à votre rythme.</p>
+        </aside>
+        <section className="auth-content">
+          <h1>Bon retour parmi nous</h1>
+          <p className="auth-subtitle">Connectez-vous pour poursuivre</p>
           <LoginForm />
-
-          <div className="auth-footer">
-            <p>
-              Vous n'avez pas de compte ?
-              <Link to="/signup"> Créer un compte</Link>
-            </p>
-          </div>
+          <p className="auth-signup">Pas encore de compte ? <Link to="/signup">S'inscrire</Link></p>
+          <div className="auth-privacy"><strong>Vos informations restent privées.</strong><span>Aucune conversation sans consentement.</span></div>
         </section>
-
-        <p className="auth-legal">
-          En utilisant YAMOH, vous acceptez nos conditions d'utilisation
-          et notre politique de confidentialité.
-        </p>
       </div>
+      <footer className="auth-footer-bar">YAMOH · Des rencontres qui ont du sens. 21 ans et plus.</footer>
     </main>
   );
 }

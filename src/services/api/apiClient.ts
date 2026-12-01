@@ -23,6 +23,7 @@ async function request<T>(
   options: RequestOptions = {},
 ): Promise<T> {
   const { params, ...fetchOptions } = options;
+  const accessToken = localStorage.getItem("auth_token");
 
   const url = new URL(
     `${API_BASE_URL}${endpoint}`,
@@ -41,6 +42,7 @@ async function request<T>(
     ...fetchOptions,
     headers: {
       ...(fetchOptions.body ? { "Content-Type": "application/json" } : {}),
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       ...fetchOptions.headers,
     },
   });

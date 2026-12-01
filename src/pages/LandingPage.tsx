@@ -1,11 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Heart,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { Heart } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -13,214 +7,94 @@ export default function LandingPage() {
       <header className="landing-header">
         <div className="container landing-header-inner">
           <Link to="/" className="brand">
-            <span className="brand-symbol">
-              <Heart size={22} fill="currentColor" />
-            </span>
-
+            <Heart size={22} fill="currentColor" />
             <span>YAMOH</span>
           </Link>
 
-          <nav className="landing-nav">
-            <a href="#about">À propos</a>
-            <a href="#features">Fonctionnalités</a>
+          <nav className="landing-nav landing-nav-center" aria-label="Navigation principale">
+            <a href="#comment-ca-marche">Comment ça marche</a>
+            <a href="#securite">Sécurité</a>
           </nav>
 
           <div className="header-actions">
-            <Link to="/login" className="header-login">
-              Connexion
-            </Link>
-
-            <Link to="/signup" className="button button-primary button-sm">
-              S'inscrire
-            </Link>
+            <Link to="/login" className="button button-secondary button-sm">Se connecter</Link>
           </div>
         </div>
       </header>
 
       <main>
-        <section className="hero section">
+        <section className="landing-hero">
           <div className="container hero-grid">
             <div className="hero-content">
-              <span className="eyebrow">
-                <Sparkles size={16} />
-                Des rencontres qui ont du sens
-              </span>
-
+              <p className="landing-eyebrow">DES RENCONTRES QUI ONT DU SENS</p>
               <h1>
-                Et si la bonne rencontre
-                <span className="text-primary"> commençait ici ?</span>
+                Et si la bonne rencontre<br />
+                commençait ici ?
               </h1>
-
               <p className="hero-description">
-                YAMOH vous aide à découvrir des personnes qui partagent
-                vos centres d'intérêt, vos valeurs et votre vision.
+                Rencontrez des personnes qui partagent vos envies, vos valeurs et votre
+                façon de voir la vie. À votre rythme, en toute confiance.
               </p>
-
               <div className="hero-actions">
-                <Link
-                  to="/signup"
-                  className="button button-primary"
-                >
-                  Rejoindre YAMOH
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link
-                  to="/login"
-                  className="button button-secondary"
-                >
-                  Déjà membre ?
-                </Link>
+                <Link to="/signup" className="button button-primary">Créer mon compte <span aria-hidden="true">→</span></Link>
               </div>
-
-              <div className="hero-trust">
-                <ShieldCheck size={18} />
-                <span>
-                  Une expérience pensée pour des rencontres
-                  authentiques et responsables.
-                </span>
-              </div>
+              <p className="age-note">Réservé aux adultes de 21 ans et plus</p>
             </div>
 
             <div className="hero-visual">
-              <div className="hero-card hero-card-main">
-                <div className="hero-card-art">
-                  <div className="hero-heart">
-                    <Heart size={64} fill="currentColor" />
-                  </div>
-
-                  <div className="hero-orbit hero-orbit-one" />
-                  <div className="hero-orbit hero-orbit-two" />
-                </div>
-
-                <div className="hero-card-caption">
-                  <span>Une connexion</span>
-                  <strong>Au-delà des apparences.</strong>
-                </div>
-              </div>
-
-              <div className="floating-card floating-card-top">
-                <Heart size={20} fill="currentColor" />
-                <span>Des affinités réelles</span>
-              </div>
-
-              <div className="floating-card floating-card-bottom">
-                <Users size={20} />
-                <span>Une communauté à découvrir</span>
-              </div>
+              <img src="/yamoh-couple.jpg" alt="Deux personnes en train de partager un moment ensemble" />
+              <p>Des affinités, pas un score.</p>
             </div>
           </div>
         </section>
 
-        <section id="about" className="section about-section">
-          <div className="container about-content">
-            <span className="eyebrow">Notre vision</span>
-
-            <h2>
-              La rencontre ne devrait pas être une question
-              <span className="text-primary"> de moyens.</span>
-            </h2>
-
-            <p>
-              Nous croyons que chacun mérite la possibilité de rencontrer
-              une personne avec laquelle partager quelque chose de vrai.
-              YAMOH facilite la découverte, les affinités et les premiers
-              échanges, sans imposer une manière de vivre les rencontres.
-            </p>
-          </div>
-        </section>
-
-        <section id="features" className="section features-section">
+        <section id="comment-ca-marche" className="landing-section landing-match">
           <div className="container">
-            <div className="section-heading">
-              <span className="eyebrow">L'expérience YAMOH</span>
-
-              <h2>
-                Une expérience simple,
-                <span className="text-primary"> pensée pour vous.</span>
-              </h2>
-
-              <p>
-                Découvrez les fondamentaux qui guideront
-                votre expérience sur YAMOH.
-              </p>
-            </div>
-
-            <div className="features-grid">
-              <article className="feature-card">
-                <div className="feature-icon">
-                  <Heart size={24} />
-                </div>
-
-                <h3>Affinités</h3>
-
-                <p>
-                  Découvrez des profils en fonction de vos intérêts
-                  et de vos préférences.
-                </p>
+            <h2>Une rencontre à votre image</h2>
+            <div className="landing-feature-grid">
+              <article>
+                <h3>Affinités réelles</h3>
+                <p>Vos préférences, vos valeurs et vos centres d'intérêt<br className="desktop-break" /> guident vos découvertes qui sont réellement partagées.</p>
               </article>
-
-              <article className="feature-card">
-                <div className="feature-icon">
-                  <Users size={24} />
-                </div>
-
-                <h3>Découverte</h3>
-
-                <p>
-                  Explorez une communauté de personnes qui souhaitent
-                  construire des connexions.
-                </p>
+              <article>
+                <h3>À votre rythme</h3>
+                <p>Un profil vous plaît ? Envoyez une demande. Ils<br className="desktop-break" /> peuvent accepter, ignorer, ajuster leur connexion.</p>
               </article>
-
-              <article className="feature-card">
-                <div className="feature-icon">
-                  <ShieldCheck size={24} />
-                </div>
-
-                <h3>Responsabilité</h3>
-
-                <p>
-                  Une expérience conçue avec une attention portée
-                  à la sécurité et à la confidentialité.
-                </p>
+              <article>
+                <h3>Un espace plus sûr</h3>
+                <p>Vérification du profil, signalement confidentiel et<br className="desktop-break" /> blocage. Vous gardez le contrôle de vos échanges.</p>
               </article>
             </div>
           </div>
         </section>
 
-        <section className="section cta-section">
+        <section className="landing-section landing-how">
           <div className="container">
-            <div className="cta-card">
-              <span className="eyebrow">Votre prochaine connexion</span>
-
-              <h2>Une nouvelle rencontre peut tout commencer.</h2>
-
-              <p>
-                Rejoignez YAMOH et commencez à découvrir
-                les personnes qui vous correspondent.
-              </p>
-
-              <Link to="/signup" className="button button-light">
-                Créer mon compte
-                <ArrowRight size={18} />
-              </Link>
+            <h2>Comment ça marche ?</h2>
+            <div className="landing-steps">
+              <article><strong>01</strong><h3>Créez votre profil</h3><p>Présentez ce qui vous est unique. Quelques mots, vos centres d'intérêt, rien.</p></article>
+              <article><strong>02</strong><h3>Découvrez vos affinités</h3><p>Explorez des profils à Douala et ajustez vos préférences à tout moment.</p></article>
+              <article><strong>03</strong><h3>Faites le premier pas</h3><p>Une demande acceptée, puis une conversation sans texte. Rien ne presse.</p></article>
             </div>
           </div>
         </section>
+
+        <section id="securite" className="landing-security">
+          <div className="container landing-security-grid">
+            <h2>La confiance fait partie<br />de la rencontre.</h2>
+            <ul><li>✓ 21 ans minimum, sans exception</li><li>✓ Des échanges choisis, jamais imposés</li><li>✓ Un signalement confidentiel</li><li>✓ Des préférences modifiables</li></ul>
+          </div>
+        </section>
+
+        <section className="landing-faq">
+          <div className="container"><h2>Avant de vous lancer</h2><details><summary>Y a-t-il un score de compatibilité ?</summary><p>Non. YAMOH vous permet de découvrir des personnes.</p></details><details><summary>Puis-je écrire à n'importe qui ?</summary><p>Les échanges commencent après une connexion acceptée.</p></details><details><summary>Comment garder le contrôle ?</summary><p>Vos paramètres restent modifiables à tout moment.</p></details></div>
+        </section>
+
+        <section className="landing-last container"><h2>La prochaine belle histoire<br />commence peut-être ici.</h2><Link to="/signup" className="button button-light">Rejoindre YAMOH</Link></section>
       </main>
 
       <footer className="landing-footer">
-        <div className="container footer-content">
-          <Link to="/" className="brand">
-            <Heart size={20} fill="currentColor" />
-            YAMOH
-          </Link>
-
-          <p>
-            © {new Date().getFullYear()} YAMOH. Tous droits réservés.
-          </p>
-        </div>
+        <div className="container"><p>YAMOH · Des rencontres qui ont du sens. 21 ans et plus.</p><p>À propos · Aide · Sécurité · Premium</p><p>Confidentialité · Conditions · 24/04/2026</p></div>
       </footer>
     </div>
   );

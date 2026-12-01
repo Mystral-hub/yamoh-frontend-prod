@@ -1,18 +1,18 @@
 :root {
   /* Brand */
-  --color-primary: #e54872;
-  --color-primary-hover: #c9335c;
-  --color-primary-soft: #fde8ee;
+  --color-primary: #9e3154;
+  --color-primary-hover: #7e2442;
+  --color-primary-soft: #f8e8ed;
 
   /* Background */
-  --color-background: #fffaf8;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-secondary: #fff1f4;
+  --color-surface-secondary: #fff8f6;
 
   /* Text */
-  --color-text-primary: #241b20;
-  --color-text-secondary: #74666d;
-  --color-text-muted: #a09298;
+  --color-text-primary: #2d2630;
+  --color-text-secondary: #6f666d;
+  --color-text-muted: #9b9297;
 
   /* Borders */
   --color-border: #eee2e7;

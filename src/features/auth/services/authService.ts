@@ -1,5 +1,7 @@
+
 import { apiClient } from "../../../services/api/apiClient";
 import { endpoints } from "../../../services/api/endpoints";
+
 import type {
   AuthResponse,
   LoginCredentials,
@@ -8,22 +10,20 @@ import type {
 
 export const authService = {
   login(credentials: LoginCredentials): Promise<AuthResponse> {
-    return apiClient<AuthResponse>(`${endpoints.auth}/login`, {
-      method: "POST",
-      body: JSON.stringify(credentials),
-    });
+    return apiClient.post<AuthResponse>(
+      endpoints.auth.login,
+      credentials,
+    );
   },
 
   signup(credentials: SignupCredentials): Promise<AuthResponse> {
-    return apiClient<AuthResponse>(`${endpoints.auth}/signup`, {
-      method: "POST",
-      body: JSON.stringify(credentials),
-    });
+    return apiClient.post<AuthResponse>(
+      endpoints.auth.signup,
+      credentials,
+    );
   },
 
   logout(): Promise<void> {
-    return apiClient<void>(`${endpoints.auth}/logout`, {
-      method: "POST",
-    });
+    return apiClient.post<void>(endpoints.auth.logout);
   },
 };
