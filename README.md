@@ -183,7 +183,7 @@ Les captures Desktop, tablette et mobile doivent être comparées visuellement a
 - Routes membre : protégées côté interface; le backend reste la source d'autorité
 - Routes d'administration : filtrées par rôle côté interface; aucune API admin n'a été confirmée
 - Onboarding, découverte, connexions, messagerie, notifications, paramètres et administration : interfaces présentes, mais données et actions métier non persistées ou sans endpoints backend confirmés
-- Préparation à la production : incomplète; voir [l'audit initial](./docs/production-readiness-audit.md) et le [rapport de handoff à Mystral](./docs/audit-production-handoff-fr.md)
+- Préparation à la production : incomplète; voir [l'audit initial](./docs/production-readiness-audit.md), le [rapport de handoff à Mystral](./docs/audit-production-handoff-fr.md) et la [cartographie d'intégration API](./docs/frontend-backend-integration-audit.md)
 
 ## Licence
 

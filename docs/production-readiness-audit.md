@@ -4,11 +4,15 @@
 
 Initial repository review started on 2026-12-01. The frontend is available locally.
 The backend was inspected read-only from `Mystral-hub/yamoh-backend` at commit
-`dcc1b793fe8bdd8d5207804657898c18f0e078ee`. No production database, deployment
-configuration, or backend checkout was available for runtime verification.
+`dcc1b793fe8bdd8d5207804657898c18f0e078ee`. The current public Swagger and
+published backend decision/endpoint documents were consulted. `GET /api/health`
+returned a JSON `status: ok` once; no database, deployment configuration, or
+private API flow was available for runtime verification.
 
 The prioritized handoff checklist is in
-[audit-production-handoff-fr.md](./audit-production-handoff-fr.md).
+[audit-production-handoff-fr.md](./audit-production-handoff-fr.md), and the
+confirmed/missing API map is in
+[frontend-backend-integration-audit.md](./frontend-backend-integration-audit.md).
 
 ## Confirmed findings
 
@@ -16,10 +20,11 @@ The prioritized handoff checklist is in
 
 - React, TypeScript, Vite, React Router, Tailwind CSS, and an API client are in
   place. The production build is available through `npm run build`.
-- Member and administration routes were not guarded in the router. A frontend
-  route guard now requires a locally stored session for member routes and an
-  admin role for admin screens. These checks improve navigation UX only; the
-  backend must remain authoritative for authentication and authorization.
+- Member and administration routes were not guarded in `main`. The branch
+  `chore/production-readiness-audit` adds a frontend route guard requiring a
+  locally stored session for member routes and an admin role for admin screens.
+  These checks improve navigation UX only; the backend must remain authoritative
+  for authentication and authorization.
 - Login, signup, refresh, logout, and the current-profile GET/PATCH calls use
   the backend contract. The profile page is connected to `/profiles/me`.
 - Discovery, connections, messaging, notifications, settings, onboarding
@@ -47,9 +52,11 @@ The prioritized handoff checklist is in
 - Implemented, database-backed routes confirmed in source: auth signup/login/
   refresh/logout/current-user; profile self-read/update; user self-read/update;
   and health.
-- Matching, connections, messaging, and moderation modules currently contain
-  empty NestJS module declarations. The inspected OpenAPI snapshot exposes no
-  corresponding business endpoints.
+- The published decision document defines MVP needs for preferences, matching,
+  likes, connections, messaging, notifications, blocking, reporting and photos.
+  Matching, connections, messaging and moderation modules currently contain
+  empty NestJS module declarations; the current OpenAPI exposes no corresponding
+  business endpoints.
 - The Prisma schema uses PostgreSQL and currently models users, refresh
   sessions, profiles, and locations. This does not yet support the advertised
   discovery, messaging, notifications, or moderation workflows.
@@ -72,7 +79,9 @@ The prioritized handoff checklist is in
 
 ## Not yet verified
 
-- Live backend behavior, PostgreSQL connectivity and migrations.
+- Runtime behavior of private backend endpoints, PostgreSQL connectivity and
+  migrations. A single health request returned `status: ok`, but the health
+  implementation does not check the database.
 - Backend security controls in a running deployment, rate limiting, headers,
   CORS configuration, backups, and restore procedure.
 - End-to-end user journeys against a disposable test backend.
