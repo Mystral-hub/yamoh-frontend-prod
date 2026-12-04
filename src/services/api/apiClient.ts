@@ -1,5 +1,5 @@
 import { endpoints } from "./endpoints";
-import { authStorageKeys } from "../storage";
+import { authSessionChangedEvent, authStorageKeys } from "../storage";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
@@ -167,6 +167,7 @@ async function refreshAccessToken(): Promise<string> {
     localStorage.setItem(authStorageKeys.accessToken, data.session.accessToken);
     localStorage.setItem(authStorageKeys.refreshToken, data.session.refreshToken);
     localStorage.setItem(authStorageKeys.user, JSON.stringify(data.user));
+    window.dispatchEvent(new Event(authSessionChangedEvent));
     return data.session.accessToken;
   })();
 

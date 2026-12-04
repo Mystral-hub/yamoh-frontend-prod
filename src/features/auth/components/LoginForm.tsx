@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import PasswordInput from "./PasswordInput";
 
 export default function LoginForm() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, isLoading, error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -13,7 +14,16 @@ export default function LoginForm() {
     event.preventDefault();
     try {
       await login({ email, password });
-      navigate("/discovery", { replace: true });
+      const state = location.state as {
+        from?: { pathname?: string; search?: string; hash?: string };
+      } | null;
+      const requestedLocation = state?.from;
+      const requestedPath = requestedLocation?.pathname;
+      const destination =
+        requestedPath?.startsWith("/") && !requestedPath.startsWith("//")
+          ? `${requestedPath}${requestedLocation?.search ?? ""}${requestedLocation?.hash ?? ""}`
+          : "/discovery";
+      navigate(destination, { replace: true });
     } catch {
       return;
     }

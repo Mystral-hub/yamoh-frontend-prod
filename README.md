@@ -168,6 +168,7 @@ git push origin feature/nom-de-la-fonctionnalite
 Le projet doit être vérifié avec :
 
 ```bash
+npm test
 npm run build
 npm run dev
 ```
@@ -176,18 +177,13 @@ Les captures Desktop, tablette et mobile doivent être comparées visuellement a
 
 ## État du projet
 
-- Pages publiques : implémentées
-- Onboarding : implémenté
-- Découverte : implémentée
-- Profils : implémentés
-- Connexions : implémentées
-- Messagerie : implémentée
-- Notifications : implémentées
-- Paramètres : implémentés
-- Sécurité : implémentée
-- Administration : implémentée
-- Authentification et session : intégrées à l'API
-- Intégration backend complète : en attente selon les endpoints disponibles
+- Pages publiques et écrans applicatifs : présents dans le frontend
+- Authentification : inscription, connexion, renouvellement et déconnexion connectés à l'API
+- Profil personnel : lecture et modification connectées à `/profiles/me`
+- Routes membre : protégées côté interface; le backend reste la source d'autorité
+- Routes d'administration : filtrées par rôle côté interface; aucune API admin n'a été confirmée
+- Onboarding, découverte, connexions, messagerie, notifications, paramètres et administration : interfaces présentes, mais données et actions métier non persistées ou sans endpoints backend confirmés
+- Préparation à la production : incomplète; voir [l'audit initial](./docs/production-readiness-audit.md), le [rapport de handoff à Mystral](./docs/audit-production-handoff-fr.md) et la [cartographie d'intégration API](./docs/frontend-backend-integration-audit.md)
 
 ## Licence
 

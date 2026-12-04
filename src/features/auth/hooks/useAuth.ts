@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { authService } from "../services/authService";
-import { authStorageKeys, storage } from "../../../services/storage";
+import {
+  authSessionChangedEvent,
+  authStorageKeys,
+  storage,
+} from "../../../services/storage";
 import type {
   AuthUser,
   LoginCredentials,
@@ -43,6 +47,7 @@ export function useAuth() {
       storage.set(authStorageKeys.accessToken, response.session.accessToken);
       storage.set(authStorageKeys.refreshToken, response.session.refreshToken);
       setUser(response.user);
+      window.dispatchEvent(new Event(authSessionChangedEvent));
       return response.user;
     } catch (caughtError) {
       const message =
@@ -66,6 +71,7 @@ export function useAuth() {
       storage.set(authStorageKeys.accessToken, response.session.accessToken);
       storage.set(authStorageKeys.refreshToken, response.session.refreshToken);
       setUser(response.user);
+      window.dispatchEvent(new Event(authSessionChangedEvent));
       return response.user;
     } catch (caughtError) {
       const message =
@@ -90,6 +96,7 @@ export function useAuth() {
       storage.remove(authStorageKeys.accessToken);
       storage.remove(authStorageKeys.refreshToken);
       setUser(null);
+      window.dispatchEvent(new Event(authSessionChangedEvent));
       setIsLoading(false);
     }
   }
