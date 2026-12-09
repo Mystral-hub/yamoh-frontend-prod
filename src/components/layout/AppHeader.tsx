@@ -3,8 +3,8 @@ import { Heart, Settings, Bell, Compass, Users, MessageCircle, User } from "luci
 
 export default function AppHeader() {
   const itemClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex min-h-9.5 min-w-max items-center justify-center gap-1.5 rounded-lg border border-[#eadde2] bg-white px-3 text-[0.76rem] font-semibold text-yamoh-primary transition-colors hover:bg-yamoh-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yamoh-primary/30 ${
-      isActive ? "bg-yamoh-primary-soft" : ""
+    `inline-flex min-h-10 min-w-max items-center justify-center gap-1.5 rounded-[10px] border border-[#f3e7e9] bg-white px-3.5 text-[0.76rem] font-semibold text-yamoh-ink transition-colors hover:text-yamoh-primary hover:bg-yamoh-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yamoh-primary/30 ${
+      isActive ? "!border-yamoh-primary/20 !bg-yamoh-primary-soft !text-yamoh-primary" : ""
     }`;
 
   return (

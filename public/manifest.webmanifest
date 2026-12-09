@@ -1,12 +1,12 @@
 {
   "name": "YAMOH",
   "short_name": "YAMOH",
-  "description": "Une application web progressive construite avec React.",
+  "description": "YAMOH : des rencontres qui ont du sens, à votre rythme.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#111827",
+  "background_color": "#fff5f6",
+  "theme_color": "#fff1f3",
   "icons": [
     {
       "src": "/pwa-icon.svg",

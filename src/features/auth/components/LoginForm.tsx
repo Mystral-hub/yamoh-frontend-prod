@@ -39,10 +39,10 @@ export default function LoginForm() {
         <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="login-password">Mot de passe</label>
         <PasswordInput className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="login-password" name="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
       </div>
-      <button type="button" className="-mt-0.5 self-start rounded-lg border border-[#eadde2] bg-white px-3.5 py-2.25 text-[0.78rem] text-[#87223f]">Mot de passe oublié ?</button>
+      <button type="button" className="-mt-0.5 self-start rounded-lg border border-[#f3e7e9] bg-white px-3.5 py-2.25 text-[0.78rem] text-yamoh-primary">Mot de passe oublié ?</button>
 
       {error && <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
-      <button className="min-h-10.5 self-start rounded-lg bg-[#87223f] px-4.5 text-[0.78rem] font-bold text-white transition-colors hover:bg-[#6e1b34] disabled:cursor-not-allowed disabled:opacity-65" type="submit" disabled={isLoading}>
+      <button className="min-h-10.5 self-start rounded-[10px] bg-yamoh-primary px-4.5 text-[0.78rem] font-bold text-white shadow-[0_8px_18px_rgba(237,23,65,.18)] transition-all hover:-translate-y-0.5 hover:bg-yamoh-primary-hover disabled:cursor-not-allowed disabled:opacity-65" type="submit" disabled={isLoading}>
         {isLoading ? "Connexion..." : "Se connecter"}
       </button>
     </form>

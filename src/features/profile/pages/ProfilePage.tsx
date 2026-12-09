@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Check } from "lucide-react";
+import { appImages } from "../../../config/images";
 import AppHeader from "../../../components/layout/AppHeader";
 import {
   appContentClassName,
@@ -131,7 +132,7 @@ export default function ProfilePage() {
         {(!ownProfile || (!isLoading && !loadError && profile)) && (
           <section className="grid grid-cols-[360px_minmax(0,1fr)] gap-10 max-[835px]:grid-cols-[280px_minmax(0,1fr)] max-[601px]:grid-cols-1">
             <div>
-              <img className="h-90 w-full rounded-xl object-cover object-center max-[601px]:h-[280px]" src="/yamoh-couple.jpg" alt={`Portrait de ${name}`} />
+              <img className="h-90 w-full rounded-xl object-cover object-center max-[601px]:h-[280px]" src={appImages.profile.portrait.src} alt={appImages.profile.portrait.alt} />
               {ownProfile ? (
                 <p className="my-2.5 text-[0.68rem] text-[#746b71]">Photo principale · 1 / 3</p>
               ) : <span className="my-2.5 inline-flex items-center gap-1 text-[0.68rem] text-[#347e5d]"><Check size={14} /> Profil vérifié</span>}

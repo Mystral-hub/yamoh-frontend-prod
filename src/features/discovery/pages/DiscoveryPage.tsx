@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { appImages } from "../../../config/images";
 import AppHeader from "../../../components/layout/AppHeader";
 import {
   appContentClassName,
@@ -10,9 +11,9 @@ import {
 } from "../../../components/ui/tailwind";
 
 const profiles = [
-  { id: "amina", name: "Amina", age: 27, city: "Douala", interests: "Voyages · Musique · Lecture", description: "Curieuse et souriante.", image: "/yamoh-couple.jpg" },
-  { id: "jean-paul", name: "Jean-Paul", age: 29, city: "Douala", interests: "Sport · Cuisine · Musique", description: "Passionné de sport.", image: "/yamoh-member.jpg" },
-  { id: "nadia", name: "Nadia", age: 26, city: "Douala", interests: "Bien-être · Voyages · Art", description: "Curieuse de la vie.", image: "/yamoh-couple.jpg" },
+  { id: "amina", name: "Amina", age: 27, city: "Douala", interests: "Voyages · Musique · Lecture", description: "Curieuse et souriante.", image: appImages.discovery.amina },
+  { id: "jean-paul", name: "Jean-Paul", age: 29, city: "Douala", interests: "Sport · Cuisine · Musique", description: "Passionné de sport.", image: appImages.discovery.jeanPaul },
+  { id: "nadia", name: "Nadia", age: 26, city: "Douala", interests: "Bien-être · Voyages · Art", description: "Curieuse de la vie.", image: appImages.discovery.nadia },
 ];
 
 export default function DiscoveryPage() {
@@ -55,7 +56,7 @@ export default function DiscoveryPage() {
           <div className="grid grid-cols-3 gap-4.5 max-[835px]:grid-cols-2 max-[601px]:grid-cols-1">
             {profiles.map((profile) => (
               <article className="min-h-102.5 rounded-xl border border-[#eee3e7] bg-white p-3.5" key={profile.id}>
-                <img className="h-47.5 w-full rounded-lg object-cover" src={profile.image} alt={`Portrait de ${profile.name}`} />
+                <img className="h-47.5 w-full rounded-lg object-cover" src={profile.image.src} alt={profile.image.alt} />
                 <h3 className="mb-1 mt-3 text-[1.05rem] text-yamoh-primary">{profile.name} · {profile.age} ans</h3>
                 <p className="my-1 text-[0.68rem] text-[#746b71]">{profile.city}</p>
                 <p className="my-1 text-[0.68rem] font-bold text-yamoh-primary">{profile.interests}</p>

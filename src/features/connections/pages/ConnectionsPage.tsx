@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { appImages } from "../../../config/images";
 import AppHeader from "../../../components/layout/AppHeader";
 import {
   appContentClassName,
@@ -31,12 +32,12 @@ export default function ConnectionsPage() {
             <h2 className="mb-3 mt-5.5 text-[0.9rem] text-[#342c31]">Demandes reçues</h2>
             <div className="grid max-w-190 grid-cols-2 gap-4.5 max-[601px]:grid-cols-1">
               <article className="rounded-xl border border-[#eee3e7] bg-white p-4">
-                <img className="h-42.5 w-full rounded-lg object-cover" src="/yamoh-member.jpg" alt="Portrait d'Alain" />
+                <img className="h-42.5 w-full rounded-lg object-cover" src={appImages.connections.alain.src} alt={appImages.connections.alain.alt} />
                 <h3 className="mb-1 mt-2.5 text-[0.92rem] text-yamoh-primary">Alain · 28 ans</h3><p className="my-1 text-[0.68rem] text-[#746b71]">Demande reçue · Douala</p><p className="my-1 text-[0.68rem] text-[#746b71]">Souhaite faire votre connaissance.</p>
                 <div className="mt-3 flex gap-2"><button type="button" className={`${primaryButtonClassName} text-[0.68rem]`}>Accepter</button><button type="button" className={`${outlineButtonClassName} text-[0.68rem]`}>Ignorer</button></div>
               </article>
               <article className="rounded-xl border border-[#eee3e7] bg-white p-4">
-                <img className="h-42.5 w-full rounded-lg object-cover" src="/yamoh-couple.jpg" alt="Portrait de Sarah" />
+                <img className="h-42.5 w-full rounded-lg object-cover" src={appImages.connections.sarah.src} alt={appImages.connections.sarah.alt} />
                 <h3 className="mb-1 mt-2.5 text-[0.92rem] text-yamoh-primary">Sarah · 25 ans</h3><p className="my-1 text-[0.68rem] text-[#746b71]">Demande reçue · Douala</p><p className="my-1 text-[0.68rem] text-[#746b71]">Souhaite faire votre connaissance.</p>
                 <div className="mt-3 flex gap-2"><button type="button" className={`${primaryButtonClassName} text-[0.68rem]`}>Accepter</button><button type="button" className={`${outlineButtonClassName} text-[0.68rem]`}>Ignorer</button></div>
               </article>

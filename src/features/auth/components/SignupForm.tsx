@@ -4,6 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import type { UserSex } from "../types/auth.types";
 import { isAtLeast21, maximumDateOfBirth } from "../utils/age";
 import PasswordInput from "./PasswordInput";
+import "./SignupForm.css";
 
 export default function SignupForm() {
   const navigate = useNavigate();
@@ -50,40 +51,108 @@ export default function SignupForm() {
   }
 
   return (
-    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-first-name">Prénom</label>
-        <input className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="signup-first-name" name="firstName" value={firstName} onChange={(event) => setFirstName(event.target.value)} autoComplete="given-name" required />
+    <form className="signup-form" onSubmit={handleSubmit}>
+      <div className="signup-form-row">
+        <div className="signup-field">
+          <label htmlFor="signup-first-name">Prénom</label>
+          <input
+            id="signup-first-name"
+            name="firstName"
+            value={firstName}
+            onChange={(event) => setFirstName(event.target.value)}
+            autoComplete="given-name"
+            placeholder="Votre prénom"
+            required
+          />
+        </div>
+        <div className="signup-field">
+          <label htmlFor="signup-last-name">Nom</label>
+          <input
+            id="signup-last-name"
+            name="lastName"
+            value={lastName}
+            onChange={(event) => setLastName(event.target.value)}
+            autoComplete="family-name"
+            placeholder="Votre nom"
+            required
+          />
+        </div>
       </div>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-last-name">Nom</label>
-        <input className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="signup-last-name" name="lastName" value={lastName} onChange={(event) => setLastName(event.target.value)} autoComplete="family-name" required />
+
+      <div className="signup-form-row">
+        <div className="signup-field">
+          <label htmlFor="signup-date-of-birth">Date de naissance</label>
+          <input
+            id="signup-date-of-birth"
+            name="dateOfBirth"
+            type="date"
+            max={maximumDateOfBirth()}
+            value={dateOfBirth}
+            onChange={(event) => {
+              event.currentTarget.setCustomValidity("");
+              setDateOfBirth(event.target.value);
+            }}
+            autoComplete="bday"
+            required
+          />
+          <small>21 ans minimum</small>
+        </div>
+        <div className="signup-field">
+          <label htmlFor="signup-sex">Sexe</label>
+          <select
+            id="signup-sex"
+            name="sex"
+            value={sex}
+            onChange={(event) =>
+              setSex(event.target.value === "MALE" ? "MALE" : "FEMALE")
+            }
+            required
+          >
+            <option value="FEMALE">Femme</option>
+            <option value="MALE">Homme</option>
+          </select>
+        </div>
       </div>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-date-of-birth">Date de naissance</label>
-        <input className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="signup-date-of-birth" name="dateOfBirth" type="date" max={maximumDateOfBirth()} value={dateOfBirth} onChange={(event) => { event.currentTarget.setCustomValidity(""); setDateOfBirth(event.target.value); }} autoComplete="bday" required />
-        <small className="text-[0.68rem] text-[#877b80]">Vous devez avoir au moins 21 ans.</small>
+
+      <div className="signup-field">
+        <label htmlFor="signup-email">Adresse e-mail</label>
+        <input
+          id="signup-email"
+          name="email"
+          type="email"
+          placeholder="vous@exemple.com"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          autoComplete="email"
+          required
+        />
       </div>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-sex">Sexe</label>
-        <select className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="signup-sex" name="sex" value={sex} onChange={(event) => setSex(event.target.value === "MALE" ? "MALE" : "FEMALE")} required>
-          <option value="FEMALE">Femme</option>
-          <option value="MALE">Homme</option>
-        </select>
-      </div>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-email">Email</label>
-        <input className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="signup-email" name="email" type="email" placeholder="claire@email.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
-      </div>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-password">Mot de passe</label>
-        <PasswordInput className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15" id="signup-password" name="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" minLength={8} required />
-        <small className="-mt-0.5 text-[0.68rem] text-[#877b80]">8 caractères minimum. Ne réutilisez pas un mot de passe.</small>
-      </div>
-      <div className="flex flex-col gap-1.75">
-        <label className="text-[0.78rem] font-bold text-[#2d2529]" htmlFor="signup-confirmation">Confirmation du mot de passe</label>
+
+      <div className="signup-field">
+        <label htmlFor="signup-password">Mot de passe</label>
         <PasswordInput
-          className="h-12 w-full rounded-lg border border-[#dfd8dc] bg-white px-3.5 text-[#2d2529] focus:border-[#9e3154] focus:outline-none focus:ring-2 focus:ring-[#9e3154]/15"
+          id="signup-password"
+          name="password"
+          value={password}
+          onChange={(event) => {
+            setPassword(event.target.value);
+            const confirmationInput = event.currentTarget.form?.elements.namedItem(
+              "confirmation",
+            );
+            if (confirmationInput instanceof HTMLInputElement) {
+              confirmationInput.setCustomValidity("");
+            }
+          }}
+          autoComplete="new-password"
+          minLength={8}
+          placeholder="8 caractères minimum"
+          required
+        />
+      </div>
+
+      <div className="signup-field">
+        <label htmlFor="signup-confirmation">Confirmer le mot de passe</label>
+        <PasswordInput
           id="signup-confirmation"
           name="confirmation"
           value={confirmation}
@@ -93,21 +162,32 @@ export default function SignupForm() {
           }}
           autoComplete="new-password"
           minLength={8}
+          placeholder="Saisissez-le à nouveau"
           required
         />
       </div>
-      <label className="flex items-start gap-2 text-[0.68rem] text-[#4c4347]">
-        <input className="mt-0.5 h-3.25 w-3.25 accent-[#87223f]" type="checkbox" required />
-        <span>Je confirme avoir 21 ans ou plus</span>
-      </label>
-      <label className="flex items-start gap-2 text-[0.68rem] text-[#4c4347]">
-        <input className="mt-0.5 h-3.25 w-3.25 accent-[#87223f]" type="checkbox" required />
-        <span>J'accepte les conditions générales et la politique de confidentialité</span>
-      </label>
 
-      {error && <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
-      <button className="min-h-10.5 self-start rounded-lg bg-[#87223f] px-4.5 text-[0.78rem] font-bold text-white transition-colors hover:bg-[#6e1b34] disabled:cursor-not-allowed disabled:opacity-65" type="submit" disabled={isLoading}>
-        {isLoading ? "Création..." : "Créer mon compte"}
+      <div className="signup-consents">
+        <label>
+          <input type="checkbox" required />
+          <span>Je confirme avoir 21 ans ou plus.</span>
+        </label>
+        <label>
+          <input type="checkbox" required />
+          <span>
+            J’accepte les conditions générales et la politique de
+            confidentialité.
+          </span>
+        </label>
+      </div>
+
+      {error && (
+        <p className="signup-form-error" role="alert">
+          {error}
+        </p>
+      )}
+      <button className="signup-submit" type="submit" disabled={isLoading}>
+        {isLoading ? "Création du compte…" : "Créer mon compte"}
       </button>
     </form>
   );

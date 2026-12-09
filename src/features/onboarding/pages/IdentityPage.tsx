@@ -16,7 +16,7 @@ const steps = [
 
 export default function IdentityPage() {
   return (
-    <main className="min-h-screen bg-[#fffaf8] text-[#342c31]">
+    <main className="min-h-screen bg-[linear-gradient(135deg,#fff5f6_0%,#ffffff_38%,#fffafa_100%)] text-yamoh-ink">
       <header className="grid h-23.5 grid-cols-[1fr_auto_1fr] items-center border-b border-[#f0e7ea] bg-white px-5.5 max-[835px]:grid-cols-[1fr_auto] max-[741px]:h-[72px] max-[741px]:px-4">
         <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-[-0.04em] text-yamoh-primary">
           <Heart size={21} fill="currentColor" />
@@ -43,7 +43,7 @@ export default function IdentityPage() {
         <section className="h-fit min-h-170 rounded-[14px] border border-[#f1e9ec] bg-white px-6 pb-7 pt-7.5 max-[835px]:min-h-162.5 max-[741px]:min-h-0 max-[741px]:px-4 max-[741px]:py-6">
           <p className="mb-2.5 text-[0.58rem] font-bold tracking-[0.02em] text-yamoh-primary">CRÉER VOTRE PROFIL · ÉTAPE 1 SUR 6</p>
           <div className="mb-6 h-1 overflow-hidden rounded-full bg-[#edf0f2]" aria-label="Étape 1 sur 6">
-            <span className="block h-full w-[16.66%] rounded-full bg-[#7dc8ec]" />
+            <span className="block h-full w-[16.66%] rounded-full bg-yamoh-primary" />
           </div>
 
           <h1 className="mb-2 text-[1.75rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Faisons connaissance.</h1>
