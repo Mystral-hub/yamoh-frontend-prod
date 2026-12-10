@@ -59,6 +59,16 @@ function renderMessagesPage() {
   );
 }
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise;
+    reject = rejectPromise;
+  });
+  return { promise, resolve, reject };
+}
+
 describe("MessagesPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -110,6 +120,9 @@ describe("MessagesPage", () => {
     renderMessagesPage();
 
     expect(await screen.findByRole("heading", { name: "Amina Example" })).toBeTruthy();
+    expect(
+      screen.queryByText("Ne partagez jamais d’informations sensibles ou d’argent."),
+    ).toBeNull();
     await user.type(
       screen.getByRole("textbox", { name: "Écrire un message" }),
       "Bonjour Amina",
@@ -124,5 +137,56 @@ describe("MessagesPage", () => {
     await waitFor(() =>
       expect(messagingService.markRead).toHaveBeenCalledWith(conversation.id),
     );
+  });
+
+  it("shows a pending message with a spinner before the API responds", async () => {
+    const user = userEvent.setup();
+    const request = deferred<ConversationMessage>();
+    vi.mocked(messagingService.sendText).mockReturnValue(request.promise);
+    renderMessagesPage();
+
+    await screen.findByRole("heading", { name: "Amina Example" });
+    const input = screen.getByRole("textbox", { name: "Écrire un message" });
+    await user.type(input, "Envoyé immédiatement");
+    await user.click(screen.getByRole("button", { name: "Envoyer le message" }));
+
+    expect(await screen.findByText("Envoyé immédiatement")).toBeTruthy();
+    expect(input).toHaveProperty("value", "");
+    expect(
+      screen.getByRole("status", { name: "Envoi du message" }),
+    ).toBeTruthy();
+
+    request.resolve({
+      id: "message-pending",
+      conversationId: conversation.id,
+      senderId: "current-user",
+      content: "Envoyé immédiatement",
+      hasImage: false,
+      imageUrl: null,
+      createdAt: "2026-12-10T10:01:00.000Z",
+    });
+
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("status", { name: "Envoi du message" }),
+      ).toBeNull(),
+    );
+  });
+
+  it("restores the draft when the message request fails", async () => {
+    const user = userEvent.setup();
+    vi.mocked(messagingService.sendText).mockRejectedValue(
+      new Error("Échec de l’envoi"),
+    );
+    renderMessagesPage();
+
+    await screen.findByRole("heading", { name: "Amina Example" });
+    const input = screen.getByRole("textbox", { name: "Écrire un message" });
+    await user.type(input, "À réessayer");
+    await user.click(screen.getByRole("button", { name: "Envoyer le message" }));
+
+    await waitFor(() => expect(input).toHaveProperty("value", "À réessayer"));
+    expect(screen.queryByText("À réessayer")).toBeNull();
+    expect(await screen.findByRole("alert")).toBeTruthy();
   });
 });

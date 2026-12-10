@@ -5,7 +5,6 @@ import {
   LoaderCircle,
   MessageCircle,
   Send,
-  ShieldCheck,
   Smile,
   UserRound,
 } from "lucide-react";
@@ -135,6 +134,7 @@ export default function MessagesPage() {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [sending, setSending] = useState(false);
+  const [sendingMessageId, setSendingMessageId] = useState<string | null>(null);
   const [pageError, setPageError] = useState("");
   const [socketConnected, setSocketConnected] = useState(false);
   const [socketError, setSocketError] = useState("");
@@ -147,6 +147,7 @@ export default function MessagesPage() {
   const activeConversationRef = useRef<string | null>(null);
   const joinedConversationRef = useRef<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const pendingMessageSequence = useRef(0);
   const activeConversation = conversations.find(
     (conversation) => conversation.id === activeConversationId,
   );
@@ -404,19 +405,44 @@ export default function MessagesPage() {
     event.preventDefault();
     if (!activeConversation || activeConversation.closedAt || sending) return;
     const content = draft.trim();
-    if (!content && !selectedImage) return;
+    const image = selectedImage;
+    if (!content && !image) return;
 
+    const conversationId = activeConversation.id;
+    const pendingMessageId = `pending-${++pendingMessageSequence.current}`;
+    const pendingMessage: ConversationMessage = {
+      id: pendingMessageId,
+      conversationId,
+      senderId: currentUserId ?? "",
+      content: content || null,
+      hasImage: Boolean(image),
+      imageUrl: null,
+      createdAt: new Date().toISOString(),
+      reactions: [],
+    };
     setSending(true);
+    setSendingMessageId(pendingMessageId);
     setPageError("");
+    setDraft("");
+    setSelectedImage(null);
+    setMessages((current) => upsertMessage(current, pendingMessage));
+
     try {
-      const message = selectedImage
+      const message = image
         ? await messagingService.sendImage(
-            activeConversation.id,
-            selectedImage,
+            conversationId,
+            image,
             content,
           )
-        : await messagingService.sendText(activeConversation.id, content);
-      setMessages((current) => upsertMessage(current, message));
+        : await messagingService.sendText(conversationId, content);
+      setMessages((current) => {
+        const withoutPending = current.filter(
+          (item) => item.id !== pendingMessageId,
+        );
+        return activeConversationRef.current === message.conversationId
+          ? upsertMessage(withoutPending, message)
+          : withoutPending;
+      });
       setConversations((current) =>
         current.map((conversation) =>
           conversation.id !== message.conversationId
@@ -435,12 +461,18 @@ export default function MessagesPage() {
               },
         ),
       );
-      setDraft("");
-      setSelectedImage(null);
     } catch (error) {
       setPageError(errorMessage(error));
+      setMessages((current) =>
+        current.filter((message) => message.id !== pendingMessageId),
+      );
+      if (activeConversationRef.current === conversationId) {
+        setDraft((current) => current || content);
+        if (image) setSelectedImage((current) => current ?? image);
+      }
     } finally {
       setSending(false);
+      setSendingMessageId(null);
     }
   }
 
@@ -636,11 +668,6 @@ export default function MessagesPage() {
                   </div>
                 </header>
 
-                <div className="chat-safety-banner">
-                  <ShieldCheck size={18} aria-hidden="true" />
-                  <p>Ne partagez jamais d’informations sensibles ou d’argent.</p>
-                </div>
-
                 <div className="chat-history" aria-live="polite">
                   {messagesTotalPages > messagesPage && (
                     <button
@@ -659,7 +686,9 @@ export default function MessagesPage() {
                     </div>
                   ) : messages.length > 0 ? (
                     messages.map((message) => {
-                      const isOwnMessage = message.senderId === currentUserId;
+                      const isPending = message.id === sendingMessageId;
+                      const isOwnMessage =
+                        message.senderId === currentUserId || isPending;
                       const ownReaction = message.reactions?.find(
                         (reaction) => reaction.userId === currentUserId,
                       );
@@ -680,11 +709,28 @@ export default function MessagesPage() {
                               </a>
                             )}
                             {message.content && <p>{message.content}</p>}
+                            {isPending && message.hasImage && (
+                              <p className="pending-image-note">
+                                Photo en cours d’envoi…
+                              </p>
+                            )}
                             <time>
                               {formatTime(message.createdAt)}
-                              {isOwnMessage && (
+                              {isPending ? (
+                                <span
+                                  className="message-send-status"
+                                  role="status"
+                                  aria-label="Envoi du message"
+                                >
+                                  <LoaderCircle
+                                    className="spin"
+                                    size={13}
+                                    aria-hidden="true"
+                                  />
+                                </span>
+                              ) : isOwnMessage ? (
                                 <Check size={13} aria-label="Envoyé" />
-                              )}
+                              ) : null}
                             </time>
                           </div>
                           {message.reactions && message.reactions.length > 0 && (
@@ -698,7 +744,7 @@ export default function MessagesPage() {
                               ))}
                             </div>
                           )}
-                          {!isReadOnly && (
+                          {!isReadOnly && !isPending && (
                             <div className="reaction-picker">
                               <button
                                 className="reaction-toggle"

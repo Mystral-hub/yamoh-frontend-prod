@@ -35,8 +35,7 @@
 }
 
 .home-side-kicker,
-.home-section-kicker,
-.home-eyebrow {
+.home-section-kicker {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -164,12 +163,6 @@
   margin-bottom: 20px;
 }
 
-.home-eyebrow {
-  margin-bottom: 8px;
-  color: #9c6a19;
-  font-size: 0.59rem;
-}
-
 .home-greeting h1 {
   max-width: 760px;
   margin: 0;
@@ -182,6 +175,12 @@
 
 .home-greeting h1 span {
   color: var(--color-primary);
+}
+
+.home-greeting-error {
+  margin: 0 0 8px;
+  color: #9c273d;
+  font-size: 0.68rem;
 }
 
 .home-greeting > div:first-child > p:last-child {

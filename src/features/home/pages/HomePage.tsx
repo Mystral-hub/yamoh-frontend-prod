@@ -11,7 +11,6 @@ import {
   RefreshCw,
   Settings,
   ShieldCheck,
-  Sparkles,
   Star,
   UserRound,
   UsersRound,
@@ -27,6 +26,7 @@ import {
 } from "../../../components/ui/tailwind";
 import { ApiError } from "../../../services/api/apiClient";
 import { discoveryService } from "../../discovery/services/discoveryService";
+import { profileService } from "../../profile/services/profileService";
 import type {
   MatchAction,
   ReceivedLike,
@@ -261,11 +261,29 @@ export default function HomePage() {
   const [suggestionsError, setSuggestionsError] = useState<string | null>(null);
   const [dailyPicksError, setDailyPicksError] = useState<string | null>(null);
   const [likesError, setLikesError] = useState<string | null>(null);
+  const [userFirstName, setUserFirstName] = useState("");
+  const [profileNameError, setProfileNameError] = useState<string | null>(null);
   const [likesReload, setLikesReload] = useState(0);
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const actedUserIds = useRef(new Set<string>());
+
+  useEffect(() => {
+    let active = true;
+    profileService
+      .getMe()
+      .then(({ firstName }) => {
+        if (active) setUserFirstName(firstName.trim());
+      })
+      .catch((error: unknown) => {
+        if (active) setProfileNameError(getErrorMessage(error));
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const loadDailyPicks = useCallback(async (excludedUserIds: string[] = []) => {
     setDailyPicksLoading(true);
@@ -449,12 +467,15 @@ export default function HomePage() {
           <div className="home-main-column">
             <section className="home-greeting" aria-labelledby="home-title">
               <div>
-                <p className="home-eyebrow">
-                  <Sparkles size={14} aria-hidden="true" />
-                  Votre espace YAMOH
-                </p>
+                {profileNameError && (
+                  <p className="home-greeting-error" role="alert">
+                    {profileNameError}
+                  </p>
+                )}
                 <h1 id="home-title">
-                  {getGreeting()}, <span>prêt·e pour une belle rencontre&nbsp;?</span>
+                  {getGreeting()}
+                  {userFirstName ? ` ${userFirstName}` : ""},{" "}
+                  <span>prêt·e pour une belle rencontre&nbsp;?</span>
                 </h1>
                 <p>
                   Découvrez des personnes qui partagent vos envies, à votre

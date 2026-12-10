@@ -345,25 +345,6 @@
   background: var(--color-surface-secondary);
 }
 
-.chat-safety-banner {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.58rem 1.2rem;
-  background: var(--color-accent-soft);
-  color: color-mix(in srgb, var(--color-ink), var(--color-warning) 28%);
-}
-
-.chat-safety-banner svg {
-  flex: 0 0 auto;
-  color: var(--color-warning);
-}
-
-.chat-safety-banner p {
-  margin: 0;
-  font-size: 0.7rem;
-}
-
 .chat-history {
   display: flex;
   flex: 1;
@@ -425,6 +406,17 @@
   overflow-wrap: anywhere;
   font-size: 0.86rem;
   line-height: 1.5;
+}
+
+.message-bubble .pending-image-note {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.message-send-status {
+  display: inline-flex;
+  align-items: center;
 }
 
 .message-bubble time {
@@ -764,13 +756,6 @@
     font-size: 0.68rem;
   }
 
-  .chat-safety-banner {
-    padding: 0.5rem 0.75rem;
-  }
-
-  .chat-safety-banner p {
-    font-size: 0.65rem;
-  }
 }
 
 @media (max-width: 601px) {

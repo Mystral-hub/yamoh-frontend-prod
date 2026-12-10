@@ -7,6 +7,8 @@ import { MemoryRouter } from "react-router-dom";
 import HomePage from "./HomePage";
 import { discoveryService } from "../../discovery/services/discoveryService";
 import type { SuggestedProfile } from "../../discovery/types/discovery.types";
+import { profileService } from "../../profile/services/profileService";
+import type { OwnProfile } from "../../profile/types/profile.types";
 
 vi.mock("../../../components/layout/AppHeader", () => ({
   default: () => <header />,
@@ -20,6 +22,25 @@ vi.mock("../../discovery/services/discoveryService", () => ({
     sendConnectionRequest: vi.fn(),
   },
 }));
+
+vi.mock("../../profile/services/profileService", () => ({
+  profileService: {
+    getMe: vi.fn(),
+    updateMe: vi.fn(),
+  },
+}));
+
+const currentUserProfile: OwnProfile = {
+  id: "current-user",
+  firstName: "Mystral",
+  lastName: "Example",
+  sex: "FEMALE",
+  bio: null,
+  age: 30,
+  location: null,
+  createdAt: "2026-12-10T10:00:00.000Z",
+  updatedAt: "2026-12-10T10:00:00.000Z",
+};
 
 function createProfile(userId: string, firstName: string): SuggestedProfile {
   return {
@@ -54,6 +75,7 @@ function renderHomePage() {
 describe("HomePage profile actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(profileService.getMe).mockResolvedValue(currentUserProfile);
     vi.mocked(discoveryService.discover).mockImplementation(
       async (page = 1, limit = 9) => ({
         data: page === 1 ? [mainProfile] : [dailyProfile],
@@ -128,5 +150,15 @@ describe("HomePage profile actions", () => {
     await waitFor(() => {
       expect(screen.queryByRole("heading", { name: /Amina/ })).toBeNull();
     });
+  });
+
+  it("includes the current user's first name in the greeting", async () => {
+    renderHomePage();
+
+    expect(
+      await screen.findByRole("heading", {
+        name: /Mystral, prêt·e pour une belle rencontre/,
+      }),
+    ).toBeTruthy();
   });
 });
