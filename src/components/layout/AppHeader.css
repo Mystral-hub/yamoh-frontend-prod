@@ -64,7 +64,7 @@
   left: 0;
   height: 2px;
   border-radius: 2px 2px 0 0;
-  background: #9a2048;
+  background: var(--color-primary);
   content: "";
   transform: scaleX(0);
   transform-origin: center;

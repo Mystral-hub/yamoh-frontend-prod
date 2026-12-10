@@ -28,4 +28,22 @@ export const endpoints = {
     root: "/connections",
     requests: "/connections/requests",
   },
+
+  messaging: {
+    conversations: "/messaging/conversations",
+    messages: (conversationId: string) =>
+      `/messaging/conversations/${conversationId}/messages`,
+    images: (conversationId: string) =>
+      `/messaging/conversations/${conversationId}/images`,
+    markRead: (conversationId: string) =>
+      `/messaging/conversations/${conversationId}/read`,
+    reaction: (messageId: string) => `/messaging/messages/${messageId}/reaction`,
+  },
+
+  notifications: {
+    root: "/notifications",
+    unreadCount: "/notifications/unread-count",
+    markRead: (notificationId: string) =>
+      `/notifications/${notificationId}/read`,
+  },
 } as const;

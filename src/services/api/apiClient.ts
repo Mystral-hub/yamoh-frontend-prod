@@ -8,6 +8,7 @@ const configuredApiBaseUrl = (
 const API_BASE_URL = configuredApiBaseUrl.endsWith("/api")
   ? configuredApiBaseUrl
   : `${configuredApiBaseUrl}/api`;
+export const apiBaseUrl = API_BASE_URL;
 
 export class ApiError extends Error {
   constructor(
@@ -123,7 +124,10 @@ async function send(
 ): Promise<Response> {
   const { params, ...fetchOptions } = options;
   const headers = new Headers(fetchOptions.headers);
-  if (fetchOptions.body && !headers.has("Content-Type")) {
+  if (
+    typeof fetchOptions.body === "string" &&
+    !headers.has("Content-Type")
+  ) {
     headers.set("Content-Type", "application/json");
   }
   if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
@@ -219,7 +223,7 @@ export const apiClient = {
     return request<T>(endpoint, {
       ...options,
       method: "POST",
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: serializeBody(body),
     });
   },
 
@@ -227,7 +231,7 @@ export const apiClient = {
     return request<T>(endpoint, {
       ...options,
       method: "PATCH",
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: serializeBody(body),
     });
   },
 
@@ -235,7 +239,7 @@ export const apiClient = {
     return request<T>(endpoint, {
       ...options,
       method: "PUT",
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: serializeBody(body),
     });
   },
 
@@ -246,3 +250,11 @@ export const apiClient = {
     });
   },
 };
+
+function serializeBody(body: unknown): BodyInit | undefined {
+  if (body === undefined) return undefined;
+  if (typeof FormData !== "undefined" && body instanceof FormData) {
+    return body;
+  }
+  return JSON.stringify(body);
+}

@@ -1,67 +1,837 @@
-import { useState, type FormEvent } from "react";
-import AppHeader from "../../../components/layout/AppHeader";
 import {
-  appContentClassName,
-  appFooterClassName,
-  appPageClassName,
-  appInputClassName,
-  outlineButtonClassName,
-  primaryButtonClassName,
-} from "../../../components/ui/tailwind";
+  ArrowLeft,
+  Check,
+  ImagePlus,
+  LoaderCircle,
+  MessageCircle,
+  Send,
+  ShieldCheck,
+  Smile,
+  UserRound,
+} from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { Link } from "react-router-dom";
+import type { Socket } from "socket.io-client";
+import AppHeader from "../../../components/layout/AppHeader";
+import { ApiError } from "../../../services/api/apiClient";
+import { authStorageKeys } from "../../../services/storage";
+import {
+  messagingService,
+  type ConversationMessage,
+  type ConversationSummary,
+  type MessageReaction,
+  type MessageReactionType,
+} from "../services/messagingService";
+import { createMessagingSocket } from "../services/realtimeService";
+import "./MessagesPage.css";
 
-const conversations = [
-  { id: "amina", name: "Amina", preview: "Salut !", messages: [{ from: "them", text: "Salut ! Comment vas-tu ? J’ai vu que tu aimais aussi les voyages.", time: "10:42" }, { from: "me", text: "Bonjour ! Très bien, merci. J’aime surtout découvrir de nouvelles cultures.", time: "10:44" }, { from: "them", text: "Moi aussi ! Quel voyage t’a le plus marqué ?", time: "10:45" }] },
-  { id: "alain", name: "Alain", preview: "À bientôt", messages: [{ from: "them", text: "Bonjour Claire ! Ravi de faire ta connaissance.", time: "10:42" }, { from: "me", text: "Bonjour ! Très bien, merci. J’aime surtout découvrir de nouvelles cultures.", time: "10:44" }, { from: "them", text: "Qu’aimes-tu faire pendant ton temps libre ?", time: "10:45" }] },
-  { id: "nadia", name: "Nadia", preview: "Merci.", messages: [{ from: "them", text: "Salut ! Comment vas-tu ?", time: "10:42" }] },
-  { id: "sarah", name: "Sarah", preview: "Bonjour !", messages: [{ from: "them", text: "Bonjour ! Heureuse de te rencontrer.", time: "10:42" }] },
+const reactionOptions: { type: MessageReactionType; emoji: string }[] = [
+  { type: "HEART", emoji: "❤️" },
+  { type: "LAUGH", emoji: "😂" },
+  { type: "THUMBS_UP", emoji: "👍" },
+  { type: "WOW", emoji: "😮" },
+  { type: "SAD", emoji: "😢" },
+  { type: "PRAY", emoji: "🙏" },
 ];
 
-export default function MessagesPage() {
-  const [selectedId, setSelectedId] = useState("amina");
-  const [draft, setDraft] = useState("");
-  const selected = conversations.find((conversation) => conversation.id === selectedId) ?? conversations[0];
+function getStoredUserId(): string | null {
+  const storedUser = localStorage.getItem(authStorageKeys.user);
+  if (!storedUser) return null;
 
-  function sendMessage(event: FormEvent) {
-    event.preventDefault();
-    setDraft("");
+  try {
+    const parsed: unknown = JSON.parse(storedUser);
+    if (
+      typeof parsed === "object" &&
+      parsed !== null &&
+      "id" in parsed &&
+      typeof parsed.id === "string"
+    ) {
+      return parsed.id;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function displayName(conversation: ConversationSummary): string {
+  const profile = conversation.participant?.profile;
+  return profile
+    ? `${profile.firstName} ${profile.lastName}`.trim()
+    : "Connexion";
+}
+
+function formatTime(value: string): string {
+  return new Intl.DateTimeFormat("fr-FR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof ApiError
+    ? error.message
+    : "Une erreur est survenue. Réessayez.";
+}
+
+function upsertMessage(
+  messages: ConversationMessage[],
+  incoming: ConversationMessage,
+): ConversationMessage[] {
+  const existingIndex = messages.findIndex(
+    (message) => message.id === incoming.id,
+  );
+  const updated =
+    existingIndex === -1
+      ? [...messages, incoming]
+      : messages.map((message, index) =>
+          index === existingIndex ? { ...message, ...incoming } : message,
+        );
+  return updated.sort(
+    (first, second) =>
+      new Date(first.createdAt).getTime() -
+      new Date(second.createdAt).getTime(),
+  );
+}
+
+function updateMessageReaction(
+  messages: ConversationMessage[],
+  messageId: string,
+  reaction: MessageReaction,
+): ConversationMessage[] {
+  return messages.map((message) => {
+    if (message.id !== messageId) return message;
+    const reactions = message.reactions ?? [];
+    return {
+      ...message,
+      reactions: [
+        ...reactions.filter((item) => item.userId !== reaction.userId),
+        reaction,
+      ],
+    };
+  });
+}
+
+export default function MessagesPage() {
+  const currentUserId = useMemo(getStoredUserId, []);
+  const [conversations, setConversations] = useState<ConversationSummary[]>([]);
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(
+    null,
+  );
+  const [messages, setMessages] = useState<ConversationMessage[]>([]);
+  const [messagesPage, setMessagesPage] = useState(1);
+  const [messagesTotalPages, setMessagesTotalPages] = useState(1);
+  const [search, setSearch] = useState("");
+  const [draft, setDraft] = useState("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [loadingConversations, setLoadingConversations] = useState(true);
+  const [loadingMessages, setLoadingMessages] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [pageError, setPageError] = useState("");
+  const [socketConnected, setSocketConnected] = useState(false);
+  const [socketError, setSocketError] = useState("");
+  const [reactionMessageId, setReactionMessageId] = useState<string | null>(
+    null,
+  );
+  const [busyReactionId, setBusyReactionId] = useState<string | null>(null);
+
+  const socketRef = useRef<Socket | null>(null);
+  const activeConversationRef = useRef<string | null>(null);
+  const joinedConversationRef = useRef<string | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const activeConversation = conversations.find(
+    (conversation) => conversation.id === activeConversationId,
+  );
+
+  const refreshConversations = useCallback(async () => {
+    setLoadingConversations(true);
+    setPageError("");
+    try {
+      const response = await messagingService.listConversations();
+      setConversations(response.data);
+      setActiveConversationId((current) =>
+        current && response.data.some((item) => item.id === current)
+          ? current
+          : (response.data[0]?.id ?? null),
+      );
+    } catch (error) {
+      setPageError(errorMessage(error));
+    } finally {
+      setLoadingConversations(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshConversations();
+  }, [refreshConversations]);
+
+  useEffect(() => {
+    activeConversationRef.current = activeConversationId;
+  }, [activeConversationId]);
+
+  useEffect(() => {
+    const realtime = createMessagingSocket();
+    const socket = realtime.socket;
+    socketRef.current = socket;
+
+    const handleConnected = () => {
+      setSocketConnected(true);
+      setSocketError("");
+    };
+    const markDisconnected = () => {
+      setSocketConnected(false);
+      joinedConversationRef.current = null;
+    };
+    const handleConnectionError = () => {
+      setSocketConnected(false);
+      setSocketError("Temps réel indisponible. Rechargez les messages pour synchroniser.");
+    };
+    const handleIncomingMessage = (message: ConversationMessage) => {
+      setConversations((current) =>
+        current
+          .map((conversation) =>
+            conversation.id !== message.conversationId
+              ? conversation
+              : {
+                  ...conversation,
+                  updatedAt: message.createdAt,
+                  lastMessage: {
+                    id: message.id,
+                    senderId: message.senderId,
+                    content: message.content,
+                    hasImage: message.hasImage,
+                    imageUrl: message.imageUrl,
+                    createdAt: message.createdAt,
+                  },
+                  unreadCount:
+                    message.conversationId === activeConversationRef.current ||
+                    message.senderId === currentUserId
+                      ? 0
+                      : conversation.unreadCount + 1,
+                },
+          )
+          .sort(
+            (first, second) =>
+              new Date(second.updatedAt).getTime() -
+              new Date(first.updatedAt).getTime(),
+          ),
+      );
+
+      if (message.conversationId === activeConversationRef.current) {
+        setMessages((current) => upsertMessage(current, message));
+        if (message.senderId !== currentUserId) {
+          void messagingService
+            .markRead(message.conversationId)
+            .catch((error: unknown) => setPageError(errorMessage(error)));
+        }
+      }
+    };
+    const handleReaction = (
+      reaction: MessageReaction & { messageId: string },
+    ) => {
+      setMessages((current) =>
+        updateMessageReaction(current, reaction.messageId, reaction),
+      );
+    };
+    const handleReactionRemoved = (event: {
+      messageId: string;
+      userId: string;
+    }) => {
+      setMessages((current) =>
+        current.map((message) =>
+          message.id !== event.messageId
+            ? message
+            : {
+                ...message,
+                reactions: (message.reactions ?? []).filter(
+                  (reaction) => reaction.userId !== event.userId,
+                ),
+              },
+        ),
+      );
+    };
+    const handleNewNotification = (notification: { type?: string }) => {
+      if (notification.type === "NEW_MESSAGE") {
+        void refreshConversations();
+      }
+    };
+
+    socket.on("connect", handleConnected);
+    socket.on("disconnect", markDisconnected);
+    socket.on("connect_error", handleConnectionError);
+    socket.on("message:new", handleIncomingMessage);
+    socket.on("message:reaction", handleReaction);
+    socket.on("message:reaction:removed", handleReactionRemoved);
+    socket.on("notification:new", handleNewNotification);
+
+    return () => {
+      socket.off("connect", handleConnected);
+      socket.off("disconnect", markDisconnected);
+      socket.off("connect_error", handleConnectionError);
+      socket.off("message:new", handleIncomingMessage);
+      socket.off("message:reaction", handleReaction);
+      socket.off("message:reaction:removed", handleReactionRemoved);
+      socket.off("notification:new", handleNewNotification);
+      realtime.disconnect();
+      socketRef.current = null;
+    };
+  }, [currentUserId, refreshConversations]);
+
+  useEffect(() => {
+    const socket = socketRef.current;
+    if (!socket?.connected) return;
+
+    const previousConversationId = joinedConversationRef.current;
+    if (previousConversationId && previousConversationId !== activeConversationId) {
+      socket.emit("conversation:leave", {
+        conversationId: previousConversationId,
+      });
+      joinedConversationRef.current = null;
+    }
+    if (!activeConversationId) return;
+    socket.emit(
+      "conversation:join",
+      { conversationId: activeConversationId },
+      (result?: { ok?: boolean }) => {
+        if (result?.ok) {
+          joinedConversationRef.current = activeConversationId;
+        } else {
+          setSocketError("Impossible de rejoindre cette conversation en direct.");
+        }
+      },
+    );
+  }, [activeConversationId, socketConnected]);
+
+  useEffect(() => {
+    if (!activeConversationId) {
+      setMessages([]);
+      return;
+    }
+
+    let cancelled = false;
+    setMessages([]);
+    setLoadingMessages(true);
+    setMessagesPage(1);
+    setMessagesTotalPages(1);
+    setPageError("");
+
+    messagingService
+      .getMessages(activeConversationId)
+      .then((response) => {
+        if (cancelled) return;
+        setMessages([...response.data].reverse());
+        setMessagesTotalPages(response.meta.totalPages);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setPageError(errorMessage(error));
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingMessages(false);
+      });
+
+    messagingService
+      .markRead(activeConversationId)
+      .then(() => {
+        if (!cancelled) {
+          setConversations((current) =>
+            current.map((conversation) =>
+              conversation.id === activeConversationId
+                ? { ...conversation, unreadCount: 0 }
+                : conversation,
+            ),
+          );
+        }
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setPageError(errorMessage(error));
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeConversationId]);
+
+  useEffect(() => {
+    const messagesEnd = messagesEndRef.current;
+    if (typeof messagesEnd?.scrollIntoView === "function") {
+      messagesEnd.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages]);
+
+  const filteredConversations = useMemo(() => {
+    const normalizedSearch = search.trim().toLocaleLowerCase("fr");
+    if (!normalizedSearch) return conversations;
+    return conversations.filter((conversation) =>
+      displayName(conversation).toLocaleLowerCase("fr").includes(normalizedSearch),
+    );
+  }, [conversations, search]);
+
+  async function loadOlderMessages() {
+    if (!activeConversationId || loadingOlder || messagesPage >= messagesTotalPages) {
+      return;
+    }
+    const nextPage = messagesPage + 1;
+    setLoadingOlder(true);
+    setPageError("");
+    try {
+      const response = await messagingService.getMessages(
+        activeConversationId,
+        nextPage,
+      );
+      setMessages((current) =>
+        [...response.data].reverse().reduce(
+          (merged, message) => upsertMessage(merged, message),
+          current,
+        ),
+      );
+      setMessagesPage(nextPage);
+    } catch (error) {
+      setPageError(errorMessage(error));
+    } finally {
+      setLoadingOlder(false);
+    }
   }
 
-  return (
-    <main className={`${appPageClassName} max-[601px]:pb-[74px]`}>
-      <AppHeader />
-      <div className={`${appContentClassName} grid grid-cols-[210px_minmax(0,1fr)] gap-4.5 max-[835px]:grid-cols-[180px_minmax(0,1fr)] max-[601px]:grid-cols-1`}>
-        <h1 className="col-span-2 mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink max-[601px]:col-span-1 max-[601px]:text-[1.7rem]">Messages</h1>
-        <aside className="h-fit rounded-xl border border-[#eee3e7] bg-white p-3.5 max-[601px]:grid max-[601px]:grid-cols-2">
-          <label className="col-span-2 block text-[0.68rem] font-bold text-[#342c31]">Rechercher<input className={`${appInputClassName} mt-1.5 h-9.5 px-2.5`} placeholder="Nom d'une connexion" /></label>
-          {conversations.map((conversation) => (
-            <button type="button" key={conversation.id} className={`mt-2 min-h-9.5 w-full rounded-lg border border-[#eadde2] px-2.5 text-left text-[0.68rem] font-bold ${selectedId === conversation.id ? "bg-yamoh-primary-soft text-yamoh-primary" : "bg-white text-[#51484e]"}`} onClick={() => setSelectedId(conversation.id)}>
-              {conversation.name} · {conversation.preview}
-            </button>
-          ))}
-        </aside>
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!activeConversation || activeConversation.closedAt || sending) return;
+    const content = draft.trim();
+    if (!content && !selectedImage) return;
 
-        <section className="min-h-145 rounded-xl border border-[#eee3e7] bg-white p-4.5">
-          <h2 className="text-[1.05rem] text-yamoh-ink">{selected.name} · Connexion</h2>
-          <p className="text-[0.64rem] text-[#347e5d]">✓ Connexion acceptée · Échanges textuels uniquement.</p>
-          <p className="mb-2 mt-4 text-[0.64rem] text-[#81777c]">AUJOURD'HUI</p>
-          <div className="flex flex-col gap-2.5">
-            {selected.messages.map((message, index) => (
-              <article className={`max-w-[72%] rounded-[10px] px-3.5 py-3 max-[601px]:max-w-[88%] ${message.from === "me" ? "self-end bg-yamoh-primary text-white" : "self-start bg-yamoh-primary-soft text-[#342c31]"}`} key={`${message.text}-${index}`}>
-                <p className="mb-0 text-[0.76rem]">{message.text}</p><time className="mt-1 block text-[0.56rem] opacity-75">{message.time} · Lu</time>
-              </article>
-            ))}
+    setSending(true);
+    setPageError("");
+    try {
+      const message = selectedImage
+        ? await messagingService.sendImage(
+            activeConversation.id,
+            selectedImage,
+            content,
+          )
+        : await messagingService.sendText(activeConversation.id, content);
+      setMessages((current) => upsertMessage(current, message));
+      setConversations((current) =>
+        current.map((conversation) =>
+          conversation.id !== message.conversationId
+            ? conversation
+            : {
+                ...conversation,
+                updatedAt: message.createdAt,
+                lastMessage: {
+                  id: message.id,
+                  senderId: message.senderId,
+                  content: message.content,
+                  hasImage: message.hasImage,
+                  imageUrl: message.imageUrl,
+                  createdAt: message.createdAt,
+                },
+              },
+        ),
+      );
+      setDraft("");
+      setSelectedImage(null);
+    } catch (error) {
+      setPageError(errorMessage(error));
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function toggleReaction(
+    message: ConversationMessage,
+    type: MessageReactionType,
+  ) {
+    if (!currentUserId || busyReactionId) return;
+    setBusyReactionId(message.id);
+    setPageError("");
+    try {
+      const currentReaction = message.reactions?.find(
+        (reaction) => reaction.userId === currentUserId,
+      );
+      if (currentReaction?.type === type) {
+        await messagingService.removeReaction(message.id);
+        setMessages((current) =>
+          current.map((item) =>
+            item.id !== message.id
+              ? item
+              : {
+                  ...item,
+                  reactions: (item.reactions ?? []).filter(
+                    (reaction) => reaction.userId !== currentUserId,
+                  ),
+                },
+          ),
+        );
+      } else {
+        const reaction = await messagingService.setReaction(message.id, type);
+        setMessages((current) =>
+          updateMessageReaction(current, message.id, reaction),
+        );
+      }
+    } catch (error) {
+      setPageError(errorMessage(error));
+    } finally {
+      setBusyReactionId(null);
+      setReactionMessageId(null);
+    }
+  }
+
+  const isReadOnly = Boolean(activeConversation?.closedAt);
+
+  return (
+    <main className="messages-screen">
+      <AppHeader />
+      <div className="messages-content">
+        <div className="messages-page-heading">
+          <div>
+            <p className="messages-eyebrow">Un espace pour faire connaissance</p>
+            <h1>Messages</h1>
           </div>
-          <form onSubmit={sendMessage} className="mt-5">
-            <label className="block text-[0.68rem] font-bold text-[#342c31]">Votre message
-              <input className={`${appInputClassName} mb-2.5 mt-1.5 h-10.5 px-3`} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="J'aimerais beaucoup t’en parler !" />
+          <div
+            className={`realtime-status${socketConnected ? " is-online" : ""}`}
+            aria-live="polite"
+          >
+            <span />
+            {socketConnected ? "Connecté en direct" : "Connexion au temps réel…"}
+          </div>
+        </div>
+
+        {pageError && (
+          <div className="messages-alert" role="alert">
+            <p>{pageError}</p>
+            <button type="button" onClick={() => void refreshConversations()}>
+              Réessayer
+            </button>
+          </div>
+        )}
+        {socketError && (
+          <p className="messages-connection-note" role="status">
+            {socketError}
+          </p>
+        )}
+
+        <div
+          className={`messages-shell${activeConversationId ? " has-active-conversation" : ""}`}
+        >
+          <aside className="messages-sidebar" aria-label="Liste des conversations">
+            <div className="messages-sidebar-heading">
+              <div>
+                <h2>Conversations</h2>
+                <span>{conversations.length} échange(s)</span>
+              </div>
+              <MessageCircle size={21} aria-hidden="true" />
+            </div>
+            <label className="conversation-search">
+              <span className="sr-only">Rechercher une conversation</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Rechercher un prénom"
+              />
             </label>
-            <button type="submit" className={`${primaryButtonClassName} text-[0.68rem]`}>Envoyer →</button>
-          </form>
-          <button type="button" className={`${outlineButtonClassName} mt-2.5 text-[0.68rem]`}>Signaler ou bloquer</button>
-          <p className="text-[0.64rem] text-[#347e5d]">N’envoyez jamais d’argent ni d’informations sensibles.</p>
-        </section>
+
+            {loadingConversations ? (
+              <div className="messages-list-status">
+                <LoaderCircle className="spin" size={22} />
+                <span>Chargement des conversations…</span>
+              </div>
+            ) : filteredConversations.length > 0 ? (
+              <div className="conversation-list">
+                {filteredConversations.map((conversation) => {
+                  const name = displayName(conversation);
+                  const profile = conversation.participant?.profile;
+                  return (
+                    <button
+                      className={`conversation-row${conversation.id === activeConversationId ? " is-selected" : ""}`}
+                      key={conversation.id}
+                      type="button"
+                      onClick={() => setActiveConversationId(conversation.id)}
+                    >
+                      <span className="member-avatar">
+                        {profile?.photoUrl ? (
+                          <img src={profile.photoUrl} alt="" />
+                        ) : (
+                          <UserRound size={23} aria-hidden="true" />
+                        )}
+                      </span>
+                      <span className="conversation-row-copy">
+                        <span className="conversation-row-top">
+                          <strong>{name}</strong>
+                          {conversation.lastMessage && (
+                            <time>{formatTime(conversation.lastMessage.createdAt)}</time>
+                          )}
+                        </span>
+                        <span className="conversation-row-bottom">
+                          <span>
+                            {conversation.lastMessage?.hasImage
+                              ? "Photo"
+                              : conversation.lastMessage?.content ?? "Nouvelle conversation"}
+                          </span>
+                          {conversation.unreadCount > 0 && (
+                            <span className="unread-count">
+                              {conversation.unreadCount}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="conversation-empty">
+                <MessageCircle size={28} aria-hidden="true" />
+                <p>
+                  {search
+                    ? "Aucune conversation ne correspond à cette recherche."
+                    : "Vos conversations apparaîtront ici après une connexion acceptée."}
+                </p>
+                {!search && <Link to="/connections">Voir mes connexions</Link>}
+              </div>
+            )}
+          </aside>
+
+          <section className="chat-panel" aria-label="Conversation sélectionnée">
+            {activeConversation ? (
+              <>
+                <header className="chat-header">
+                  <button
+                    className="chat-back-button"
+                    type="button"
+                    aria-label="Retour aux conversations"
+                    onClick={() => setActiveConversationId(null)}
+                  >
+                    <ArrowLeft size={20} />
+                  </button>
+                  <span className="member-avatar chat-header-avatar">
+                    {activeConversation.participant?.profile?.photoUrl ? (
+                      <img
+                        src={activeConversation.participant.profile.photoUrl}
+                        alt=""
+                      />
+                    ) : (
+                      <UserRound size={24} aria-hidden="true" />
+                    )}
+                  </span>
+                  <div className="chat-header-copy">
+                    <h2>{displayName(activeConversation)}</h2>
+                    <p>
+                      {isReadOnly ? (
+                        "Conversation en lecture seule"
+                      ) : (
+                        <>
+                          <span className="online-dot" />
+                          Connexion acceptée
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </header>
+
+                <div className="chat-safety-banner">
+                  <ShieldCheck size={18} aria-hidden="true" />
+                  <p>Ne partagez jamais d’informations sensibles ou d’argent.</p>
+                </div>
+
+                <div className="chat-history" aria-live="polite">
+                  {messagesTotalPages > messagesPage && (
+                    <button
+                      className="load-older-button"
+                      type="button"
+                      onClick={() => void loadOlderMessages()}
+                      disabled={loadingOlder}
+                    >
+                      {loadingOlder ? "Chargement…" : "Voir les messages précédents"}
+                    </button>
+                  )}
+                  {loadingMessages ? (
+                    <div className="messages-list-status">
+                      <LoaderCircle className="spin" size={22} />
+                      <span>Chargement des messages…</span>
+                    </div>
+                  ) : messages.length > 0 ? (
+                    messages.map((message) => {
+                      const isOwnMessage = message.senderId === currentUserId;
+                      const ownReaction = message.reactions?.find(
+                        (reaction) => reaction.userId === currentUserId,
+                      );
+                      return (
+                        <article
+                          className={`chat-message${isOwnMessage ? " is-own-message" : ""}`}
+                          key={message.id}
+                        >
+                          <div className="message-bubble">
+                            {message.hasImage && message.imageUrl && (
+                              <a
+                                className="message-image-link"
+                                href={message.imageUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <img src={message.imageUrl} alt="Image partagée" />
+                              </a>
+                            )}
+                            {message.content && <p>{message.content}</p>}
+                            <time>
+                              {formatTime(message.createdAt)}
+                              {isOwnMessage && (
+                                <Check size={13} aria-label="Envoyé" />
+                              )}
+                            </time>
+                          </div>
+                          {message.reactions && message.reactions.length > 0 && (
+                            <div className="message-reactions" aria-label="Réactions">
+                              {message.reactions.map((reaction) => (
+                                <span key={reaction.userId}>
+                                  {reactionOptions.find(
+                                    (option) => option.type === reaction.type,
+                                  )?.emoji ?? "❤️"}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {!isReadOnly && (
+                            <div className="reaction-picker">
+                              <button
+                                className="reaction-toggle"
+                                type="button"
+                                aria-label={
+                                  reactionMessageId === message.id
+                                    ? "Fermer les réactions"
+                                    : "Réagir au message"
+                                }
+                                onClick={() =>
+                                  setReactionMessageId((current) =>
+                                    current === message.id ? null : message.id,
+                                  )
+                                }
+                              >
+                                <Smile size={15} />
+                                {ownReaction && (
+                                  <span>
+                                    {
+                                      reactionOptions.find(
+                                        (option) => option.type === ownReaction.type,
+                                      )?.emoji
+                                    }
+                                  </span>
+                                )}
+                              </button>
+                              {reactionMessageId === message.id && (
+                                <div className="reaction-options">
+                                  {reactionOptions.map((option) => (
+                                    <button
+                                      key={option.type}
+                                      type="button"
+                                      aria-label={`Réagir ${option.emoji}`}
+                                      disabled={busyReactionId === message.id}
+                                      onClick={() =>
+                                        void toggleReaction(message, option.type)
+                                      }
+                                    >
+                                      {option.emoji}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </article>
+                      );
+                    })
+                  ) : (
+                    <div className="chat-empty-state">
+                      <span>
+                        <MessageCircle size={26} />
+                      </span>
+                      <h3>Le début d’une belle conversation</h3>
+                      <p>Un petit bonjour suffit pour faire le premier pas.</p>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {isReadOnly ? (
+                  <div className="readonly-notice">
+                    Cette conversation est conservée en lecture seule.
+                  </div>
+                ) : (
+                  <form className="message-composer" onSubmit={sendMessage}>
+                    {selectedImage && (
+                      <div className="selected-image">
+                        <span>{selectedImage.name}</span>
+                        <button
+                          type="button"
+                          aria-label="Retirer la photo sélectionnée"
+                          onClick={() => setSelectedImage(null)}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    )}
+                    <div className="message-composer-row">
+                      <label className="image-upload-button" title="Joindre une image">
+                        <ImagePlus size={20} />
+                        <span className="sr-only">Joindre une image</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                          onChange={(event) =>
+                            setSelectedImage(event.target.files?.[0] ?? null)
+                          }
+                        />
+                      </label>
+                      <input
+                        className="message-input"
+                        type="text"
+                        value={draft}
+                        maxLength={4000}
+                        onChange={(event) => setDraft(event.target.value)}
+                        placeholder={
+                          selectedImage ? "Ajouter une légende…" : "Écrire un message…"
+                        }
+                        aria-label="Écrire un message"
+                      />
+                      <button
+                        className="send-message-button"
+                        type="submit"
+                        aria-label="Envoyer le message"
+                        disabled={sending || (!draft.trim() && !selectedImage)}
+                      >
+                        {sending ? (
+                          <LoaderCircle className="spin" size={19} />
+                        ) : (
+                          <Send size={18} />
+                        )}
+                      </button>
+                    </div>
+                    <p className="composer-hint">Jusqu’à 5 Mo par image</p>
+                  </form>
+                )}
+              </>
+            ) : (
+              <div className="chat-no-selection">
+                <span>
+                  <MessageCircle size={34} />
+                </span>
+                <h2>Vos échanges, à votre rythme</h2>
+                <p>
+                  Choisissez une conversation pour retrouver vos messages et
+                  continuer à faire connaissance.
+                </p>
+              </div>
+            )}
+          </section>
+        </div>
       </div>
-      <footer className={appFooterClassName}>YAMOH · Des rencontres qui ont du sens. 21 ans et plus.</footer>
     </main>
   );
 }
