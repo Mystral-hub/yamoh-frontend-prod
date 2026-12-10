@@ -182,7 +182,6 @@
 
 .conversation-row.is-selected {
   background: var(--color-accent-soft);
-  box-shadow: inset 3px 0 var(--color-primary);
 }
 
 .member-avatar {

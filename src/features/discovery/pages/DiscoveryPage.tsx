@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Compass,
   Heart,
   MapPin,
   RefreshCw,
+  Search,
   SlidersHorizontal,
   Sparkles,
   UserRound,
@@ -145,6 +146,8 @@ function ProfileCard({
 
 export default function DiscoveryPage() {
   const [profiles, setProfiles] = useState<SuggestedProfile[]>([]);
+  const [search, setSearch] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState<number | null>(null);
   const [hasMore, setHasMore] = useState(false);
@@ -154,22 +157,41 @@ export default function DiscoveryPage() {
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const requestSequence = useRef(0);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setSearchQuery(search.trim()), 300);
+    return () => window.clearTimeout(timeout);
+  }, [search]);
 
   const loadProfiles = useCallback(async () => {
+    const requestId = ++requestSequence.current;
     setLoading(true);
+    setLoadingMore(false);
     setError(null);
+    setProfiles([]);
+    setPage(1);
+    setTotal(null);
+    setHasMore(false);
     try {
-      const response = await discoveryService.discover(1, PAGE_SIZE);
+      const response = await discoveryService.discover(
+        1,
+        PAGE_SIZE,
+        searchQuery,
+      );
+      if (requestId !== requestSequence.current) return;
       setProfiles(response.data);
       setPage(1);
       setTotal(response.pagination.total);
       setHasMore(response.pagination.hasMore);
     } catch (loadError) {
-      setError(getErrorMessage(loadError));
+      if (requestId === requestSequence.current) {
+        setError(getErrorMessage(loadError));
+      }
     } finally {
-      setLoading(false);
+      if (requestId === requestSequence.current) setLoading(false);
     }
-  }, []);
+  }, [searchQuery]);
 
   useEffect(() => {
     void loadProfiles();
@@ -177,18 +199,26 @@ export default function DiscoveryPage() {
 
   async function loadMore() {
     const nextPage = page + 1;
+    const requestId = requestSequence.current;
     setLoadingMore(true);
     setError(null);
     try {
-      const response = await discoveryService.discover(nextPage, PAGE_SIZE);
+      const response = await discoveryService.discover(
+        nextPage,
+        PAGE_SIZE,
+        searchQuery,
+      );
+      if (requestId !== requestSequence.current) return;
       setProfiles((current) => [...current, ...response.data]);
       setPage(nextPage);
       setTotal(response.pagination.total);
       setHasMore(response.pagination.hasMore);
     } catch (loadError) {
-      setError(getErrorMessage(loadError));
+      if (requestId === requestSequence.current) {
+        setError(getErrorMessage(loadError));
+      }
     } finally {
-      setLoadingMore(false);
+      if (requestId === requestSequence.current) setLoadingMore(false);
     }
   }
 
@@ -283,9 +313,35 @@ export default function DiscoveryPage() {
               <p className="discovery-result-count" aria-live="polite">
                 {total === null
                   ? "Suggestions pour vous"
-                  : `${total} ${total === 1 ? "profil" : "profils"} suggéré${total === 1 ? "" : "s"}`}
+                  : searchQuery
+                    ? `${total} résultat${total === 1 ? "" : "s"} pour « ${searchQuery} »`
+                    : `${total} ${total === 1 ? "profil" : "profils"} suggéré${total === 1 ? "" : "s"}`}
               </p>
             </div>
+
+            <form
+              className="discovery-search"
+              role="search"
+              onSubmit={(event) => event.preventDefault()}
+            >
+              <Search size={18} aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Rechercher un profil par nom"
+                placeholder="Rechercher un nom"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+              {search && (
+                <button
+                  type="button"
+                  aria-label="Effacer la recherche"
+                  onClick={() => setSearch("")}
+                >
+                  <X size={17} aria-hidden="true" />
+                </button>
+              )}
+            </form>
 
             {notice && (
               <p className="discovery-feedback" role="status">
@@ -327,18 +383,38 @@ export default function DiscoveryPage() {
                 <span className="discovery-empty-icon">
                   <Heart size={23} aria-hidden="true" />
                 </span>
-                <h3>De nouvelles rencontres arrivent bientôt</h3>
+                <h3>
+                  {searchQuery
+                    ? "Aucun profil trouvé"
+                    : "De nouvelles rencontres arrivent bientôt"}
+                </h3>
                 <p>
-                  Nous n’avons pas de profil à vous proposer pour le moment.
-                  Revenez un peu plus tard.
+                  {searchQuery
+                    ? `Aucun profil ne correspond au nom « ${searchQuery} ». Essayez une autre recherche.`
+                    : "Nous n’avons pas de profil à vous proposer pour le moment. Revenez un peu plus tard."}
                 </p>
                 <button
                   className={outlineButtonClassName}
                   type="button"
-                  onClick={() => void loadProfiles()}
+                  onClick={() => {
+                    if (searchQuery) {
+                      setSearch("");
+                    } else {
+                      void loadProfiles();
+                    }
+                  }}
                 >
-                  <RefreshCw size={15} aria-hidden="true" />
-                  Actualiser
+                  {searchQuery ? (
+                    <>
+                      <X size={15} aria-hidden="true" />
+                      Effacer la recherche
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw size={15} aria-hidden="true" />
+                      Actualiser
+                    </>
+                  )}
                 </button>
               </div>
             ) : (

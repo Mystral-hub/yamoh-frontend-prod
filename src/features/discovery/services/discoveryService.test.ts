@@ -29,12 +29,12 @@ describe("discoveryService", () => {
       .mockResolvedValueOnce(jsonResponse({ id: "connection-1" }));
     vi.stubGlobal("fetch", fetchMock);
 
-    await discoveryService.discover(2);
+    await discoveryService.discover(2, 9, "Amina");
     await discoveryService.setAction("user-2", "LIKED");
     await discoveryService.sendConnectionRequest("user-3");
 
     expect(String(fetchMock.mock.calls[0][0])).toContain(
-      "/api/matching/discover?page=2&limit=9",
+      "/api/matching/discover?page=2&limit=9&name=Amina",
     );
     expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({
       targetUserId: "user-2",

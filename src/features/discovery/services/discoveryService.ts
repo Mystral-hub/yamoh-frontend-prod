@@ -7,9 +7,9 @@ import type {
 } from "../types/discovery.types";
 
 export const discoveryService = {
-  discover(page = 1, limit = 9): Promise<DiscoverResponse> {
+  discover(page = 1, limit = 9, name = ""): Promise<DiscoverResponse> {
     return apiClient.get<DiscoverResponse>(endpoints.matching.discover, {
-      params: { page, limit },
+      params: { page, limit, ...(name.trim() ? { name: name.trim() } : {}) },
     });
   },
 
