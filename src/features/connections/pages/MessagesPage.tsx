@@ -16,7 +16,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { Socket } from "socket.io-client";
 import AppHeader from "../../../components/layout/AppHeader";
 import { ApiError } from "../../../services/api/apiClient";
@@ -120,6 +120,8 @@ function updateMessageReaction(
 
 export default function MessagesPage() {
   const currentUserId = useMemo(getStoredUserId, []);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(
     null,
@@ -146,6 +148,9 @@ export default function MessagesPage() {
   const socketRef = useRef<Socket | null>(null);
   const activeConversationRef = useRef<string | null>(null);
   const joinedConversationRef = useRef<string | null>(null);
+  const requestedContactIdRef = useRef<string | null>(
+    new URLSearchParams(location.search).get("contact"),
+  );
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const pendingMessageSequence = useRef(0);
   const activeConversation = conversations.find(
@@ -157,12 +162,24 @@ export default function MessagesPage() {
     setPageError("");
     try {
       const response = await messagingService.listConversations();
+      const requestedContactId = requestedContactIdRef.current;
+      const requestedConversation = requestedContactId
+        ? response.data.find(
+            (item) => item.participant?.userId === requestedContactId,
+          )
+        : null;
       setConversations(response.data);
-      setActiveConversationId((current) =>
-        current && response.data.some((item) => item.id === current)
+      setActiveConversationId((current) => {
+        if (requestedContactId) return requestedConversation?.id ?? null;
+        return current && response.data.some((item) => item.id === current)
           ? current
-          : (response.data[0]?.id ?? null),
-      );
+          : (response.data[0]?.id ?? null);
+      });
+      if (requestedContactId && !requestedConversation) {
+        setPageError(
+          "La conversation correspondant à ce contact est introuvable. Actualisez vos connexions puis réessayez.",
+        );
+      }
     } catch (error) {
       setPageError(errorMessage(error));
     } finally {
@@ -517,6 +534,13 @@ export default function MessagesPage() {
 
   const isReadOnly = Boolean(activeConversation?.closedAt);
 
+  function clearContactTarget() {
+    requestedContactIdRef.current = null;
+    if (location.search) {
+      navigate(location.pathname, { replace: true });
+    }
+  }
+
   return (
     <main className="messages-screen">
       <AppHeader />
@@ -585,7 +609,10 @@ export default function MessagesPage() {
                       className={`conversation-row${conversation.id === activeConversationId ? " is-selected" : ""}`}
                       key={conversation.id}
                       type="button"
-                      onClick={() => setActiveConversationId(conversation.id)}
+                      onClick={() => {
+                        clearContactTarget();
+                        setActiveConversationId(conversation.id);
+                      }}
                     >
                       <span className="member-avatar">
                         {profile?.photoUrl ? (
@@ -639,7 +666,10 @@ export default function MessagesPage() {
                     className="chat-back-button"
                     type="button"
                     aria-label="Retour aux conversations"
-                    onClick={() => setActiveConversationId(null)}
+                    onClick={() => {
+                      clearContactTarget();
+                      setActiveConversationId(null);
+                    }}
                   >
                     <ArrowLeft size={20} />
                   </button>

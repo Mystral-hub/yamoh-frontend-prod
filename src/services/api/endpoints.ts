@@ -27,6 +27,14 @@ export const endpoints = {
   connections: {
     root: "/connections",
     requests: "/connections/requests",
+    requestsReceived: "/connections/requests/received",
+    requestsSent: "/connections/requests/sent",
+    acceptRequest: (connectionId: string) =>
+      `/connections/requests/${connectionId}/accept`,
+    rejectRequest: (connectionId: string) =>
+      `/connections/requests/${connectionId}/reject`,
+    cancelRequest: (connectionId: string) =>
+      `/connections/requests/${connectionId}`,
   },
 
   messaging: {

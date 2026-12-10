@@ -51,9 +51,22 @@ const conversation: ConversationSummary = {
   lastMessage: null,
 };
 
-function renderMessagesPage() {
+const secondConversation: ConversationSummary = {
+  ...conversation,
+  id: "conversation-2",
+  participant: {
+    userId: "new-contact",
+    profile: {
+      firstName: "Binta",
+      lastName: "Example",
+      photoUrl: null,
+    },
+  },
+};
+
+function renderMessagesPage(initialEntry = "/messages") {
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[initialEntry]}>
       <MessagesPage />
     </MemoryRouter>,
   );
@@ -136,6 +149,24 @@ describe("MessagesPage", () => {
     expect(await screen.findAllByText("Bonjour Amina")).toHaveLength(2);
     await waitFor(() =>
       expect(messagingService.markRead).toHaveBeenCalledWith(conversation.id),
+    );
+  });
+
+  it("opens the conversation requested by contact id in the URL", async () => {
+    vi.mocked(messagingService.listConversations).mockResolvedValue({
+      data: [conversation, secondConversation],
+      meta: { page: 1, limit: 50, total: 2, totalPages: 1 },
+    });
+
+    renderMessagesPage("/messages?contact=new-contact");
+
+    expect(
+      await screen.findByRole("heading", { name: "Binta Example" }),
+    ).toBeTruthy();
+    await waitFor(() =>
+      expect(messagingService.getMessages).toHaveBeenCalledWith(
+        secondConversation.id,
+      ),
     );
   });
 
