@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import BrandLogo from "../../../components/brand/BrandLogo";
 import {
   adminHeaderClassName,
   outlineButtonClassName,
@@ -8,9 +8,8 @@ import {
 export default function AdminHeader() {
   return (
     <header className={adminHeaderClassName}>
-      <Link to="/admin" className="inline-flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-[-0.04em] text-yamoh-primary">
-        <Heart size={21} fill="currentColor" />
-        <span>YAMOH</span>
+      <Link to="/admin" className="inline-flex items-center" aria-label="YAMOH — administration">
+        <BrandLogo size={48} />
       </Link>
       <span className="-ml-95 justify-self-start text-[0.58rem] font-bold tracking-[0.04em] text-[#746b71] max-[835px]:hidden">ESPACE ADMINISTRATION</span>
       <button type="button" className={`${outlineButtonClassName} justify-self-end`}>Aide</button>

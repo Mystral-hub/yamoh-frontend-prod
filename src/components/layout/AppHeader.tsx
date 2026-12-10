@@ -1,5 +1,6 @@
-import { Bell, Compass, Heart, House, MessageCircle, Settings, User, Users } from "lucide-react";
+import { Bell, Compass, House, MessageCircle, Settings, User, Users } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import BrandLogo from "../brand/BrandLogo";
 import "./AppHeader.css";
 
 const mainLinks = [
@@ -23,10 +24,7 @@ export default function AppHeader() {
     <header className="member-header">
       <div className="member-header-inner">
         <Link to="/home" className="member-brand" aria-label="YAMOH — accueil">
-          <span className="member-brand-mark">
-            <Heart size={22} fill="currentColor" aria-hidden="true" />
-          </span>
-          <span>YAMOH</span>
+          <BrandLogo className="member-brand-image" size={48} />
         </Link>
 
         <nav className="member-primary-nav" aria-label="Navigation principale">

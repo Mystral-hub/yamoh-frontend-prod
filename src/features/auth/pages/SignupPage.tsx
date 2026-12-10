@@ -1,5 +1,6 @@
 import { ArrowLeft, Heart, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import BrandLogo from "../../../components/brand/BrandLogo";
 import SignupForm from "../components/SignupForm";
 import "./SignupPage.css";
 
@@ -9,10 +10,7 @@ export default function SignupPage() {
       <div className="signup-layout">
         <aside className="signup-intro">
           <Link className="signup-brand" to="/" aria-label="YAMOH — accueil">
-            <span className="signup-brand-mark">
-              <Heart size={20} fill="currentColor" />
-            </span>
-            <span>YAMOH</span>
+            <BrandLogo className="signup-brand-image" size={60} />
           </Link>
 
           <div className="signup-intro-copy">

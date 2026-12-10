@@ -32,7 +32,7 @@
 .lp-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 0;
   flex: 0 0 auto;
   color: var(--lp-ink);
   font-size: 19px;
@@ -40,12 +40,11 @@
   letter-spacing: -0.07em;
 }
 
-.lp-brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  color: var(--lp-red);
+.lp-brand-image {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
 }
 
 .lp-nav,
@@ -774,10 +773,9 @@
   font-size: 16px;
 }
 
-.lp-footer-brand .lp-brand-mark {
-  width: 29px;
-  height: 29px;
-  color: #ff4768;
+.lp-footer-brand .lp-brand-image {
+  width: 48px;
+  height: 48px;
 }
 
 .lp-footer p,
@@ -853,9 +851,9 @@
     font-size: 17px;
   }
 
-  .lp-brand-mark {
-    width: 29px;
-    height: 29px;
+  .lp-brand-image {
+    width: 48px;
+    height: 48px;
   }
 
   .lp-nav {

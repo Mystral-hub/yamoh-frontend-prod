@@ -1,5 +1,6 @@
 import { ArrowLeft, Heart, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import BrandLogo from "../../../components/brand/BrandLogo";
 import LoginForm from "../components/LoginForm";
 import "./LoginPage.css";
 
@@ -33,10 +34,7 @@ export default function LoginPage() {
         <section className="login-panel" aria-labelledby="login-title">
           <div className="login-panel-content">
             <Link className="login-brand" to="/" aria-label="YAMOH — accueil">
-              <span className="login-brand-mark">
-                <Heart size={20} fill="currentColor" />
-              </span>
-              <span>YAMOH</span>
+              <BrandLogo className="login-brand-image" size={60} />
             </Link>
 
             <div className="login-form-heading">

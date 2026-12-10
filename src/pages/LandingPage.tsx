@@ -9,6 +9,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import BrandLogo from "../components/brand/BrandLogo";
 import "./LandingPage.css";
 
 const highlights = [
@@ -203,10 +204,7 @@ export default function LandingPage() {
       <header className="lp-header">
         <div className="lp-header-inner">
           <Link to="/" className="lp-brand" aria-label="YAMOH, accueil">
-            <span className="lp-brand-mark">
-              <Heart size={21} fill="currentColor" aria-hidden="true" />
-            </span>
-            <span>YAMOH</span>
+            <BrandLogo className="lp-brand-image" size={56} />
           </Link>
 
           <nav className="lp-nav" aria-label="Navigation principale">
@@ -369,10 +367,7 @@ export default function LandingPage() {
       <footer className="lp-footer">
         <div className="lp-footer-inner">
           <Link to="/" className="lp-brand lp-footer-brand">
-            <span className="lp-brand-mark">
-              <Heart size={19} fill="currentColor" aria-hidden="true" />
-            </span>
-            <span>YAMOH</span>
+            <BrandLogo className="lp-brand-image" size={48} />
           </Link>
           <p>Des rencontres qui ont du sens. Réservé aux 21 ans et plus.</p>
           <nav aria-label="Liens de pied de page">

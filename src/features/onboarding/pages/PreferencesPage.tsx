@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import BrandLogo from "../../../components/brand/BrandLogo";
 import {
   outlineButtonClassName,
   primaryButtonClassName,
@@ -31,7 +31,7 @@ export default function PreferencesPage() {
   return (
     <main className="min-h-screen bg-[linear-gradient(135deg,#fff5f6_0%,#ffffff_38%,#fffafa_100%)] text-yamoh-ink">
       <header className="grid h-23.5 grid-cols-[1fr_auto_1fr] items-center border-b border-[#f0e7ea] bg-white px-5.5 max-[835px]:grid-cols-[1fr_auto] max-[741px]:h-[72px] max-[741px]:px-4">
-        <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-[-0.04em] text-yamoh-primary"><Heart size={21} fill="currentColor" /><span>YAMOH</span></Link>
+        <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-[-0.04em] text-yamoh-primary"><BrandLogo size={48} /></Link>
         <span className="editorial-kicker -ml-110 justify-self-start text-[0.58rem] text-[#7d7177] max-[835px]:hidden">VOTRE PROFIL, À VOTRE RYTHME</span>
         <button type="button" className={`${outlineButtonClassName} justify-self-end`}>Aide</button>
       </header>

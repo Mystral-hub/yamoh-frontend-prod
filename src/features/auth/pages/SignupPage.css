@@ -39,19 +39,18 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
   color: #211d21;
   font-size: 19px;
   font-weight: 900;
   letter-spacing: -0.07em;
 }
 
-.signup-brand-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  color: var(--color-primary);
+.signup-brand-image {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
 }
 
 .signup-intro-copy {

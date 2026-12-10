@@ -75,19 +75,18 @@
 .login-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
   color: #211d21;
   font-size: 19px;
   font-weight: 900;
   letter-spacing: -0.07em;
 }
 
-.login-brand-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  color: var(--color-primary);
+.login-brand-image {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
 }
 
 .login-form-heading {
@@ -351,7 +350,13 @@
   }
 
   .login-brand {
-    display: none;
+    display: inline-flex;
+    margin-bottom: 14px;
+  }
+
+  .login-brand-image {
+    width: 48px;
+    height: 48px;
   }
 
   .login-form-heading {
