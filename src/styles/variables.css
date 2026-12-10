@@ -1,16 +1,16 @@
 :root {
   /* Brand */
-  --color-primary: #ed1741;
-  --color-primary-hover: #c80f37;
-  --color-primary-soft: #fff1f3;
+  --color-primary: #e53935;
+  --color-primary-hover: #c62828;
+  --color-primary-soft: #fff3f0;
   --color-accent: #ffca36;
   --color-accent-soft: #fff4cf;
   --color-ink: #211d21;
 
   /* Background */
-  --color-background: #ffffff;
+  --color-background: #fffdf9;
   --color-surface: #ffffff;
-  --color-surface-secondary: #fff1f3;
+  --color-surface-secondary: #fff8ef;
 
   /* Text */
   --color-text-primary: #211d21;
@@ -18,7 +18,7 @@
   --color-text-muted: #81787d;
 
   /* Borders */
-  --color-border: #f3e7e9;
+  --color-border: #eee6dc;
 
   /* Feedback */
   --color-success: #2e7d5b;
@@ -41,6 +41,7 @@
 
   /* Typography */
   --font-family: Inter, system-ui, sans-serif;
+  --font-editorial: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
 @theme inline {
@@ -61,6 +62,7 @@
   --color-yamoh-error: var(--color-error);
   --color-yamoh-warning: var(--color-warning);
   --font-yamoh: var(--font-family);
+  --font-yamoh-editorial: var(--font-editorial);
   --radius-yamoh-sm: var(--radius-sm);
   --radius-yamoh-md: var(--radius-md);
   --radius-yamoh-lg: var(--radius-lg);

@@ -23,7 +23,7 @@ export default function AdminUsersPage() {
       <AdminHeader />
       <div className={adminContentClassName}>
         <a href="/admin" className={`${outlineButtonClassName} mb-4.5 text-[0.72rem]`}>← Tableau de bord</a>
-        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Utilisateurs</h1>
+        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink">Utilisateurs</h1>
         <p className="mb-5.5 text-[0.82rem] text-[#746b71]">Espace réservé · Accès et décisions journalisés</p>
         <label className="my-4.5 block max-w-275 text-[0.68rem] font-bold text-[#342c31]">Rechercher un utilisateur
           <input className={`${appInputClassName} mt-1.75 h-12 px-3`} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nom ou identifiant" />
@@ -31,7 +31,7 @@ export default function AdminUsersPage() {
         <section className="max-w-275 rounded-xl border border-[#eee3e7] bg-white p-4">
           {filtered.map((user) => (
             <article className="min-h-28 border-b border-[#f1e9ec] py-3 last:border-b-0" key={user.id}>
-              <h2 className="mb-1 text-[0.82rem] text-yamoh-primary">{user.name} · {user.age} ans</h2>
+              <h2 className="mb-1 text-[0.82rem] text-yamoh-ink">{user.name} · {user.age} ans</h2>
               <p className="text-[0.64rem] text-[#746b71]">{user.id} · {user.city} · {user.status}</p>
               <button type="button" className={`${outlineButtonClassName} mt-2 text-[0.68rem]`}>Examiner les signalements</button>
             </article>

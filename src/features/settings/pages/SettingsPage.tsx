@@ -27,16 +27,16 @@ export default function SettingsPage() {
     <main className={`${appPageClassName} max-[601px]:pb-[74px]`}>
       <AppHeader />
       <div className={`${appContentClassName} grid grid-cols-[180px_minmax(0,760px)] gap-4.5 max-[835px]:grid-cols-[150px_minmax(0,1fr)] max-[601px]:grid-cols-1`}>
-        <h1 className="col-span-2 mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary max-[601px]:col-span-1 max-[601px]:text-[1.7rem]">Paramètres</h1>
+        <h1 className="col-span-2 mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink max-[601px]:col-span-1 max-[601px]:text-[1.7rem]">Paramètres</h1>
         <p className="col-span-2 mb-5.5 text-[0.82rem] text-[#746b71] max-[601px]:col-span-1">Votre compte, vos préférences, votre tranquillité.</p>
         <aside className="flex flex-col gap-2 max-[601px]:grid max-[601px]:grid-cols-2">
           {["Compte", "Mon profil", "Préférences", "Confidentialité", "Notifications", "Vérification et sécurité"].map((item) => (
-            <button type="button" key={item} className={`min-h-9.5 rounded-lg border border-[#eadde2] px-3 text-left text-[0.72rem] font-bold text-yamoh-primary ${section === item ? "bg-yamoh-primary-soft" : "bg-white"}`} onClick={() => setSection(item)}>{item}</button>
+            <button type="button" key={item} className={`min-h-9.5 rounded-lg border border-[#eadde2] px-3 text-left text-[0.72rem] font-bold transition-colors ${section === item ? "border-yamoh-primary/30 bg-yamoh-primary-soft text-yamoh-primary" : "bg-white text-[#51484e] hover:bg-[#fff8e8]"}`} onClick={() => setSection(item)}>{item}</button>
           ))}
         </aside>
 
         <section className="min-h-190 rounded-xl border border-[#eee3e7] bg-white p-5 max-[601px]:min-h-0">
-          <h2 className="mb-4.5 text-[1.2rem] text-yamoh-primary">{section}</h2>
+          <h2 className="mb-4.5 text-[1.2rem] text-yamoh-ink">{section}</h2>
           {section === "Compte" && (
             <>
               <label className="mb-3.5 block text-[0.68rem] font-bold text-[#3d3439]">Email<input className={`${appInputClassName} mt-1.5 h-10 px-2.5`} defaultValue="claire@email.com" /></label>
@@ -53,7 +53,7 @@ export default function SettingsPage() {
               <button type="button" className={`${outlineButtonClassName} my-2 block text-[0.72rem]`}>Changer le mot de passe</button>
               <button type="button" className={`${outlineButtonClassName} my-2 block text-[0.72rem]`}>Sessions et appareils</button>
               <button type="button" className={`${outlineButtonClassName} my-2 block text-[0.72rem]`}>Membres bloqués</button>
-              <aside className="my-4.5 rounded-[10px] border border-[#f1e1e6] bg-[#fff2f5] p-4"><strong className="block text-[0.72rem] text-yamoh-primary">Zone sensible</strong><p className="block text-[0.72rem] text-yamoh-primary">Désactivez temporairement votre profil ou demandez la suppression de votre compte.</p><button type="button" className="mt-2 block bg-transparent p-0 text-[0.72rem] font-bold text-yamoh-primary">Désactiver mon profil</button><button type="button" className="mt-2 block bg-transparent p-0 text-[0.72rem] font-bold text-yamoh-primary">Supprimer mon compte</button></aside>
+              <aside className="my-4.5 rounded-[10px] border border-[#f1e3cc] bg-[#fff9ed] p-4"><strong className="block text-[0.72rem] text-yamoh-ink">Zone sensible</strong><p className="block text-[0.72rem] text-[#746b71]">Désactivez temporairement votre profil ou demandez la suppression de votre compte.</p><button type="button" className="mt-2 block bg-transparent p-0 text-[0.72rem] font-bold text-[#51484e]">Désactiver mon profil</button><button type="button" className="mt-2 block bg-transparent p-0 text-[0.72rem] font-bold text-[#c62828]">Supprimer mon compte</button></aside>
               <button type="button" className={`${outlineButtonClassName} my-2 block text-[0.72rem]`}>Se déconnecter</button>
             </>
           )}

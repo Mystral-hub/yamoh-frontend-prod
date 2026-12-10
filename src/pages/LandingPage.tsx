@@ -9,7 +9,6 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { appImages } from "../config/images";
 import "./LandingPage.css";
 
 const highlights = [
@@ -162,18 +161,9 @@ function ProfileArtwork() {
       <div className="lp-art-orbit lp-art-orbit-two" />
       <div className="lp-profile-card lp-profile-card-back">
         <div className="lp-profile-card-top">
-          {appImages.landing.profileFirst.src ? (
-            <img
-              className="lp-profile-photo"
-              src={appImages.landing.profileFirst.src}
-              alt={appImages.landing.profileFirst.alt}
-              loading="lazy"
-            />
-          ) : (
-            <span className="lp-profile-avatar lp-profile-avatar-coral">
-              <span />
-            </span>
-          )}
+          <span className="lp-profile-avatar lp-profile-avatar-coral">
+            <span />
+          </span>
           <span className="lp-profile-heart">
             <Heart size={16} fill="currentColor" />
           </span>
@@ -183,18 +173,9 @@ function ProfileArtwork() {
       </div>
       <div className="lp-profile-card lp-profile-card-front">
         <div className="lp-profile-card-top">
-          {appImages.landing.profileSecond.src ? (
-            <img
-              className="lp-profile-photo"
-              src={appImages.landing.profileSecond.src}
-              alt={appImages.landing.profileSecond.alt}
-              loading="lazy"
-            />
-          ) : (
-            <span className="lp-profile-avatar lp-profile-avatar-gold">
-              <span />
-            </span>
-          )}
+          <span className="lp-profile-avatar lp-profile-avatar-gold">
+            <span />
+          </span>
           <span className="lp-profile-heart">
             <Heart size={16} fill="currentColor" />
           </span>
@@ -251,7 +232,7 @@ export default function LandingPage() {
       <main>
         <section className="lp-hero" id="accueil">
           <div className="lp-hero-copy">
-            <p className="lp-eyebrow">
+            <p className="lp-eyebrow editorial-kicker">
               <Sparkles size={14} aria-hidden="true" />
               Des rencontres qui ont du sens
             </p>
@@ -281,16 +262,7 @@ export default function LandingPage() {
           <div className="lp-hero-visual">
             <div className="lp-visual-yellow" aria-hidden="true" />
             <div className="lp-visual-pink-shape" aria-hidden="true" />
-            {appImages.landing.hero.src ? (
-              <img
-                className="lp-couple-art lp-hero-photo"
-                src={appImages.landing.hero.src}
-                alt={appImages.landing.hero.alt}
-                fetchPriority="high"
-              />
-            ) : (
-              <CoupleIllustration />
-            )}
+            <CoupleIllustration />
             <div className="lp-float-label lp-verified-label">
               <span>
                 <ShieldCheck size={16} fill="currentColor" aria-hidden="true" />
@@ -333,7 +305,7 @@ export default function LandingPage() {
           <div className="lp-story-inner">
             <ProfileArtwork />
             <div className="lp-story-copy">
-              <p className="lp-eyebrow">Des liens qui vous ressemblent</p>
+              <p className="lp-eyebrow editorial-kicker">Des liens qui vous ressemblent</p>
               <h2>
                 Rencontrez <span>la bonne personne</span>, pas une liste de
                 profils.
@@ -362,7 +334,7 @@ export default function LandingPage() {
 
         <section className="lp-how" id="approche">
           <div className="lp-how-heading">
-            <p className="lp-eyebrow">Simplement, à votre façon</p>
+            <p className="lp-eyebrow editorial-kicker">Simplement, à votre façon</p>
             <h2>Comment ça marche&nbsp;?</h2>
           </div>
           <div className="lp-steps">
@@ -384,7 +356,7 @@ export default function LandingPage() {
               <Heart size={23} fill="currentColor" aria-hidden="true" />
             </span>
             <div>
-              <p className="lp-eyebrow">La prochaine histoire peut commencer ici</p>
+              <p className="lp-eyebrow editorial-kicker">La prochaine histoire peut commencer ici</p>
               <h2>Et si vous faisiez le premier pas&nbsp;?</h2>
             </div>
             <Link to="/signup" className="lp-button">

@@ -27,16 +27,16 @@ export default function NotificationsPage() {
     <main className={`${appPageClassName} max-[601px]:pb-[74px]`}>
       <AppHeader />
       <div className={appContentClassName}>
-        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary max-[601px]:text-[1.7rem]">Notifications</h1>
+        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink max-[601px]:text-[1.7rem]">Notifications</h1>
         <div className="my-5.5 flex gap-2 max-[601px]:overflow-x-auto">
           {["Toutes", "Non lues", "Marquer toutes comme lues"].map((label) => (
-            <button type="button" key={label} className={`min-h-9 min-w-max rounded-lg border border-[#eadde2] bg-white px-3 text-[0.72rem] font-bold text-yamoh-primary ${filter === label ? "bg-yamoh-primary-soft" : ""}`} onClick={() => setFilter(label === "Marquer toutes comme lues" ? "Toutes" : label)}>{label}</button>
+            <button type="button" key={label} className={`min-h-9 min-w-max rounded-lg border border-[#eadde2] bg-white px-3 text-[0.72rem] font-bold ${filter === label ? "bg-yamoh-primary-soft text-yamoh-primary" : "text-[#51484e]"}`} onClick={() => setFilter(label === "Marquer toutes comme lues" ? "Toutes" : label)}>{label}</button>
           ))}
         </div>
         <div className="max-w-205">
           {filtered.map((notification) => (
             <article className="mb-3.5 min-h-28 rounded-xl border border-[#eee3e7] bg-white p-4" key={notification.id}>
-              <h2 className="mb-1.25 text-[0.9rem] text-yamoh-primary">{notification.title}</h2>
+              <h2 className="mb-1.25 text-[0.9rem] text-yamoh-ink">{notification.title}</h2>
               <p className="mb-1 text-[0.72rem] text-[#746b71]">{notification.text}</p>
               {notification.time && <time className="mb-2 block text-[0.58rem] text-yamoh-text-muted">{notification.time}</time>}
               {notification.action ? <button type="button" className={`${primaryButtonClassName} text-[0.68rem]`}>{notification.action}</button> : <button type="button" className={`${outlineButtonClassName} text-[0.68rem]`}>Consulter →</button>}

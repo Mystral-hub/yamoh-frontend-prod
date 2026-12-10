@@ -22,13 +22,13 @@ export default function IdentityPage() {
           <Heart size={21} fill="currentColor" />
           <span>YAMOH</span>
         </Link>
-        <span className=" -ml-110 justify-self-start text-[0.58rem] font-bold tracking-[0.04em] text-[#7d7177] max-[835px]:hidden">VOTRE PROFIL, À VOTRE RYTHME</span>
+        <span className="editorial-kicker -ml-110 justify-self-start text-[0.58rem] text-[#7d7177] max-[835px]:hidden">VOTRE PROFIL, À VOTRE RYTHME</span>
         <button type="button" className={`${outlineButtonClassName} justify-self-end`}>Aide</button>
       </header>
 
       <div className="mx-auto mb-6 mt-8.5 grid min-h-190 w-[min(100%-64px,1180px)] grid-cols-[220px_minmax(0,820px)] gap-10.5 max-[835px]:w-[calc(100%-48px)] max-[835px]:grid-cols-[190px_minmax(0,1fr)] max-[835px]:gap-6 max-[741px]:mb-6 max-[741px]:mt-5 max-[741px]:min-h-0 max-[741px]:w-[calc(100%-32px)] max-[741px]:grid-cols-1">
         <aside className="h-91.25 rounded-[14px] border border-[#eee4e8] bg-white px-5 py-6 max-[741px]:hidden">
-          <h2 className="mb-5.5 text-[1.28rem] leading-[1.22] tracking-[-0.03em] text-yamoh-primary">Votre histoire<br />commence par<br />vous.</h2>
+          <h2 className="mb-5.5 text-[1.28rem] leading-[1.22] tracking-[-0.03em] text-yamoh-ink">Votre histoire<br />commence par<br />vous.</h2>
           <ol className="m-0 list-none p-0">
             {steps.map((step) => (
               <li className={`flex min-h-6.75 items-center gap-1.75 text-[0.72rem] ${step.number === "1" ? "font-bold text-yamoh-primary" : "text-[#82767c]"}`} key={step.number}>
@@ -41,12 +41,12 @@ export default function IdentityPage() {
         </aside>
 
         <section className="h-fit min-h-170 rounded-[14px] border border-[#f1e9ec] bg-white px-6 pb-7 pt-7.5 max-[835px]:min-h-162.5 max-[741px]:min-h-0 max-[741px]:px-4 max-[741px]:py-6">
-          <p className="mb-2.5 text-[0.58rem] font-bold tracking-[0.02em] text-yamoh-primary">CRÉER VOTRE PROFIL · ÉTAPE 1 SUR 6</p>
+          <p className="editorial-kicker mb-2.5 text-[0.58rem] text-yamoh-primary">CRÉER VOTRE PROFIL · ÉTAPE 1 SUR 6</p>
           <div className="mb-6 h-1 overflow-hidden rounded-full bg-[#edf0f2]" aria-label="Étape 1 sur 6">
             <span className="block h-full w-[16.66%] rounded-full bg-yamoh-primary" />
           </div>
 
-          <h1 className="mb-2 text-[1.75rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Faisons connaissance.</h1>
+          <h1 className="mb-2 text-[1.75rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink">Faisons connaissance.</h1>
           <p className="mb-6 text-[0.76rem] text-[#71676c]">Les informations essentielles pour faire connaissance.</p>
 
           <form className="flex flex-col gap-4.5">

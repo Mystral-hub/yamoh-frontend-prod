@@ -19,9 +19,13 @@ export const endpoints = {
 
   matching: {
     root: "/matching",
+    discover: "/matching/discover",
+    actions: "/matching/actions",
+    likesReceived: "/matching/likes/received",
   },
 
   connections: {
     root: "/connections",
+    requests: "/connections/requests",
   },
 } as const;

@@ -22,7 +22,7 @@ export default function AdminReportsPage() {
       <AdminHeader />
       <div className={adminContentClassName}>
         <Link to="/admin" className={`${outlineButtonClassName} mb-4.5 text-[0.72rem]`}>← Tableau de bord</Link>
-        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Signalements</h1>
+        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink">Signalements</h1>
         <p className="mb-5.5 text-[0.82rem] text-[#746b71]">Espace réservé · Accès et décisions journalisés</p>
         <label className="my-4.5 block max-w-275 text-[0.68rem] font-bold text-[#342c31]">Filtrer les signalements
           <select className="mt-1.75 h-12 w-full rounded-lg border border-[#e1dadd] bg-white px-3 text-[#71676c]" value={status} onChange={(event) => setStatus(event.target.value)}>

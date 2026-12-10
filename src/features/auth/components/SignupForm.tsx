@@ -44,7 +44,7 @@ export default function SignupForm() {
 
     try {
       await signup({ email, password, firstName, lastName, dateOfBirth, sex });
-      navigate("/onboarding/preferences", { replace: true });
+      navigate("/home", { replace: true });
     } catch {
       return;
     }

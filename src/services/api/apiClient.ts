@@ -1,10 +1,13 @@
 import { endpoints } from "./endpoints";
 import { authSessionChangedEvent, authStorageKeys } from "../storage";
 
-const API_BASE_URL = (
+const configuredApiBaseUrl = (
   import.meta.env.VITE_API_BASE_URL ||
   "http://localhost:3000/api"
-).replace(/\/$/, "");
+).replace(/\/+$/, "");
+const API_BASE_URL = configuredApiBaseUrl.endsWith("/api")
+  ? configuredApiBaseUrl
+  : `${configuredApiBaseUrl}/api`;
 
 export class ApiError extends Error {
   constructor(

@@ -27,6 +27,12 @@
     text-decoration: none;
   }
 
+  .editorial-kicker {
+    font-family: var(--font-editorial);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
   img {
     display: block;
     max-width: 100%;

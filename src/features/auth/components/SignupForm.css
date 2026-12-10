@@ -47,8 +47,8 @@
 
 .signup-field input:focus,
 .signup-field select:focus {
-  border-color: #ed1741;
-  box-shadow: 0 0 0 3px rgba(237, 23, 65, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
 }
 
 .signup-field input[type="date"] {
@@ -81,7 +81,7 @@
   height: 15px;
   flex: 0 0 auto;
   margin: 1px 0 0;
-  accent-color: #ed1741;
+  accent-color: var(--color-primary);
 }
 
 .signup-form-error {
@@ -104,8 +104,8 @@
   padding: 0 18px;
   border: 0;
   border-radius: 10px;
-  background: #ed1741;
-  box-shadow: 0 8px 18px rgba(237, 23, 65, 0.2);
+  background: var(--color-primary);
+  box-shadow: 0 8px 18px rgba(33, 29, 33, 0.12);
   color: #fff;
   font: inherit;
   font-size: 12px;
@@ -118,12 +118,12 @@
 
 .signup-submit:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #c80f37;
-  box-shadow: 0 11px 22px rgba(237, 23, 65, 0.25);
+  background: var(--color-primary-hover);
+  box-shadow: 0 11px 22px rgba(33, 29, 33, 0.16);
 }
 
 .signup-submit:focus-visible {
-  outline: 3px solid rgba(237, 23, 65, 0.35);
+  outline: 3px solid rgba(229, 57, 53, 0.35);
   outline-offset: 3px;
 }
 

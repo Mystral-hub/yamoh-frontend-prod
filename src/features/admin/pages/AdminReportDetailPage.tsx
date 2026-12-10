@@ -20,7 +20,7 @@ export default function AdminReportDetailPage() {
       <AdminHeader />
       <div className={`${adminContentClassName} max-w-275`}>
         <Link to="/admin/reports" className={`${outlineButtonClassName} mb-4.5 text-[0.72rem]`}>← Tableau de bord</Link>
-        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary">Détail du signalement {id}</h1>
+        <h1 className="mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink">Détail du signalement {id}</h1>
         <p className="mb-5.5 text-[0.82rem] text-[#746b71]">Espace réservé · Accès et décisions journalisés</p>
         <div className="grid max-w-275 grid-cols-[minmax(0,1fr)_380px] gap-4.5 max-[835px]:grid-cols-1">
           <section className="min-h-[530px] rounded-xl border border-[#eee3e7] bg-white p-5.5 max-[601px]:min-h-0">

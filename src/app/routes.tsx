@@ -4,6 +4,7 @@ import {
 
 import LandingPage from "../pages/LandingPage";
 import NotFoundPage from "../pages/NotFoundPage";
+import HomePage from "../features/home/pages/HomePage";
 
 import LoginPage from "../features/auth/pages/LoginPage";
 import SignupPage from "../features/auth/pages/SignupPage";
@@ -40,6 +41,10 @@ export const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
+      {
+        path: "/home",
+        element: <HomePage />,
+      },
       {
         path: "/onboarding/identity",
         element: <IdentityPage />,

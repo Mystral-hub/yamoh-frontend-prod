@@ -5,7 +5,7 @@ export default function NotFoundPage() {
   return (
     <main className="grid min-h-screen place-items-center bg-[#fffaf8] p-6">
       <div className="flex min-h-55 w-full max-w-155 flex-col items-start justify-center rounded-xl border border-[#eee3e7] bg-white p-8.5">
-        <h1 className="mb-2 text-[2rem] text-yamoh-primary">Page introuvable</h1>
+        <h1 className="mb-2 text-[2rem] text-yamoh-ink">Page introuvable</h1>
         <p className="mb-4.5 text-[0.86rem] text-[#746b71]">La page demandée n’existe pas ou a été déplacée.</p>
         <Link to="/" className={primaryButtonClassName}>Retour à l’accueil</Link>
       </div>

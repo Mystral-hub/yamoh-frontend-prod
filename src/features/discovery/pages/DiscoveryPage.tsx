@@ -1,78 +1,380 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Compass,
+  Heart,
+  MapPin,
+  RefreshCw,
+  SlidersHorizontal,
+  Sparkles,
+  UserRound,
+  X,
+} from "lucide-react";
 import { Link } from "react-router-dom";
-import { appImages } from "../../../config/images";
 import AppHeader from "../../../components/layout/AppHeader";
 import {
-  appContentClassName,
   appFooterClassName,
   appPageClassName,
   outlineButtonClassName,
   primaryButtonClassName,
 } from "../../../components/ui/tailwind";
+import { ApiError } from "../../../services/api/apiClient";
+import { discoveryService } from "../services/discoveryService";
+import type {
+  MatchAction,
+  RelationshipIntent,
+  SuggestedProfile,
+} from "../types/discovery.types";
+import "./DiscoveryPage.css";
 
-const profiles = [
-  { id: "amina", name: "Amina", age: 27, city: "Douala", interests: "Voyages · Musique · Lecture", description: "Curieuse et souriante.", image: appImages.discovery.amina },
-  { id: "jean-paul", name: "Jean-Paul", age: 29, city: "Douala", interests: "Sport · Cuisine · Musique", description: "Passionné de sport.", image: appImages.discovery.jeanPaul },
-  { id: "nadia", name: "Nadia", age: 26, city: "Douala", interests: "Bien-être · Voyages · Art", description: "Curieuse de la vie.", image: appImages.discovery.nadia },
-];
+const PAGE_SIZE = 9;
 
-export default function DiscoveryPage() {
-  const [age, setAge] = useState("21 — 35 ans");
-  const [distance, setDistance] = useState("25 km");
+const intentLabels: Record<RelationshipIntent, string> = {
+  SERIOUS_RELATIONSHIP: "Relation sérieuse",
+  LONG_TERM: "Relation durable",
+  MARRIAGE: "Mariage",
+  CASUAL_DATING: "Rencontre",
+  FRIENDSHIP: "Amitié",
+};
+
+function getErrorMessage(error: unknown): string {
+  if (error instanceof ApiError) return error.message;
+  return "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.";
+}
+
+function ProfileCard({
+  profile,
+  busy,
+  onLike,
+  onSkip,
+  onRequest,
+}: {
+  profile: SuggestedProfile;
+  busy: boolean;
+  onLike: () => void;
+  onSkip: () => void;
+  onRequest: () => void;
+}) {
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
-    <main className={`${appPageClassName} max-[601px]:pb-[74px]`}>
-      <AppHeader />
-      <div className={`${appContentClassName} grid grid-cols-[180px_minmax(0,1fr)] gap-x-5 max-[601px]:grid-cols-1`}>
-        <h1 className="col-span-2 mb-2 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary max-[601px]:col-span-1 max-[601px]:text-[1.7rem]">Découvrez vos affinités</h1>
-        <p className="col-span-2 mb-5.5 text-[0.82rem] text-[#746b71] max-[601px]:col-span-1">Des personnes qui partagent vos envies et votre façon de voir la vie.</p>
+    <article className="discovery-profile-card">
+      <div className="discovery-profile-photo">
+        {profile.photo?.url && !photoFailed ? (
+          <img
+            src={profile.photo.url}
+            alt={`Portrait de ${profile.firstName}`}
+            loading="lazy"
+            onError={() => setPhotoFailed(true)}
+          />
+        ) : (
+          <div
+            className="discovery-photo-placeholder"
+            role="img"
+            aria-label={`Photo non disponible pour ${profile.firstName}`}
+          >
+            <UserRound size={36} strokeWidth={1.5} aria-hidden="true" />
+            <span>{profile.firstName.slice(0, 1).toLocaleUpperCase("fr-FR")}</span>
+          </div>
+        )}
+        {profile.relationshipIntent && (
+          <span className="discovery-intent-badge">
+            {intentLabels[profile.relationshipIntent]}
+          </span>
+        )}
+      </div>
 
-        <aside className="min-h-105 self-start rounded-xl border border-[#eee3e7] bg-white p-4.5 max-[601px]:mb-4.5">
-          <h2 className="mb-4 text-[0.82rem] text-yamoh-primary">Vos préférences</h2>
-          <label className="mb-3.5 block text-[0.68rem] font-bold text-[#3d3439]">Age
-            <select className="mt-1.5 h-10 w-full rounded-lg border border-[#e1dadd] bg-white px-2.5 text-[#71676c]" value={age} onChange={(event) => setAge(event.target.value)}>
-              <option>21 — 35 ans</option>
-              <option>36 — 45 ans</option>
-              <option>46 ans et plus</option>
-            </select>
-          </label>
-          <label className="mb-3.5 block text-[0.68rem] font-bold text-[#3d3439]">Distance
-            <select className="mt-1.5 h-10 w-full rounded-lg border border-[#e1dadd] bg-white px-2.5 text-[#71676c]" value={distance} onChange={(event) => setDistance(event.target.value)}>
-              <option>25 km</option>
-              <option>50 km</option>
-              <option>100 km</option>
-            </select>
-          </label>
-          <label className="mb-3.5 block text-[0.68rem] font-bold text-[#3d3439]">Centres d'intérêt
-            <input className="mt-1.5 h-10 w-full rounded-lg border border-[#e1dadd] bg-white px-2.5 text-[#71676c]" defaultValue="Voyages, musique, ..." />
-          </label>
-          <button type="button" className={`${primaryButtonClassName} mb-2 w-full text-[0.68rem]`}>Appliquer les filtres</button>
-          <button type="button" className={`${outlineButtonClassName} mb-2 w-full text-[0.68rem]`}>Réinitialiser</button>
-          <p className="text-[0.58rem] leading-normal text-[#83787d]">Aucun score de compatibilité. Découvrez les personnes au fil de leurs profils.</p>
-        </aside>
+      <div className="discovery-profile-details">
+        <div className="discovery-profile-heading">
+          <h3>
+            {profile.firstName}
+            <span> · {profile.age} ans</span>
+          </h3>
+          <p>
+            <MapPin size={14} aria-hidden="true" />
+            {profile.location?.city || "Lieu non renseigné"}
+          </p>
+        </div>
 
-        <section>
-          <h2 className="mb-3.5 text-[0.84rem] text-[#342c31]">À découvrir à Douala</h2>
-          <div className="grid grid-cols-3 gap-4.5 max-[835px]:grid-cols-2 max-[601px]:grid-cols-1">
-            {profiles.map((profile) => (
-              <article className="min-h-102.5 rounded-xl border border-[#eee3e7] bg-white p-3.5" key={profile.id}>
-                <img className="h-47.5 w-full rounded-lg object-cover" src={profile.image.src} alt={profile.image.alt} />
-                <h3 className="mb-1 mt-3 text-[1.05rem] text-yamoh-primary">{profile.name} · {profile.age} ans</h3>
-                <p className="my-1 text-[0.68rem] text-[#746b71]">{profile.city}</p>
-                <p className="my-1 text-[0.68rem] font-bold text-yamoh-primary">{profile.interests}</p>
-                <p className="my-1 text-[0.68rem] text-[#746b71]">{profile.description}</p>
-                <button type="button" className={`${primaryButtonClassName} mt-2 w-full text-[0.68rem]`}>Envoyer une demande</button>
-                <Link to={`/profile/${profile.id}`} className={`${outlineButtonClassName} mt-2 w-full text-[0.68rem]`}>Voir le profil</Link>
-              </article>
+        {profile.profession && (
+          <p className="discovery-profile-profession">{profile.profession}</p>
+        )}
+        {profile.interests.length > 0 && (
+          <div className="discovery-interests" aria-label="Centres d’intérêt">
+            {profile.interests.slice(0, 3).map((interest) => (
+              <span key={interest}>{interest}</span>
             ))}
           </div>
-          <aside className="mt-4.5 rounded-xl border border-[#f1e7ea] bg-white p-5 text-[#342c31]">
-            <strong className="text-yamoh-primary">Une envie de faire connaissance ?</strong>
-            <p className="mb-0 mt-1 text-[0.68rem] text-[#746b71]">Envoyez une demande de connexion. Vous pourrez échanger uniquement si elle est acceptée.</p>
-          </aside>
-        </section>
+        )}
+
+        <div className="discovery-profile-actions">
+          <button
+            type="button"
+            className="discovery-icon-button"
+            onClick={onSkip}
+            disabled={busy}
+            aria-label={`Passer le profil de ${profile.firstName}`}
+            title="Passer"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="discovery-icon-button discovery-like-button"
+            onClick={onLike}
+            disabled={busy}
+            aria-label={`Aimer le profil de ${profile.firstName}`}
+            title="Aimer"
+          >
+            <Heart size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`${primaryButtonClassName} discovery-request-button`}
+            onClick={onRequest}
+            disabled={busy}
+          >
+            {busy ? "Envoi…" : "Faire connaissance"}
+            {!busy && <ArrowRight size={15} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
-      <footer className={appFooterClassName}>YAMOH · Des rencontres qui ont du sens. 21 ans et plus.</footer>
+    </article>
+  );
+}
+
+export default function DiscoveryPage() {
+  const [profiles, setProfiles] = useState<SuggestedProfile[]>([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState<number | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busyUserId, setBusyUserId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const loadProfiles = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await discoveryService.discover(1, PAGE_SIZE);
+      setProfiles(response.data);
+      setPage(1);
+      setTotal(response.pagination.total);
+      setHasMore(response.pagination.hasMore);
+    } catch (loadError) {
+      setError(getErrorMessage(loadError));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadProfiles();
+  }, [loadProfiles]);
+
+  async function loadMore() {
+    const nextPage = page + 1;
+    setLoadingMore(true);
+    setError(null);
+    try {
+      const response = await discoveryService.discover(nextPage, PAGE_SIZE);
+      setProfiles((current) => [...current, ...response.data]);
+      setPage(nextPage);
+      setTotal(response.pagination.total);
+      setHasMore(response.pagination.hasMore);
+    } catch (loadError) {
+      setError(getErrorMessage(loadError));
+    } finally {
+      setLoadingMore(false);
+    }
+  }
+
+  async function handleAction(
+    profile: SuggestedProfile,
+    action: MatchAction | "REQUEST",
+  ) {
+    setBusyUserId(profile.userId);
+    setActionError(null);
+    setNotice(null);
+    try {
+      if (action === "REQUEST") {
+        await discoveryService.sendConnectionRequest(profile.userId);
+        setNotice(`Votre demande a été envoyée à ${profile.firstName}.`);
+      } else {
+        await discoveryService.setAction(profile.userId, action);
+        setNotice(
+          action === "LIKED"
+            ? `Vous avez aimé le profil de ${profile.firstName}.`
+            : `Le profil de ${profile.firstName} a été passé.`,
+        );
+      }
+      setProfiles((current) =>
+        current.filter((item) => item.userId !== profile.userId),
+      );
+      setTotal((current) => (current === null ? current : Math.max(0, current - 1)));
+    } catch (actionFailure) {
+      setActionError(getErrorMessage(actionFailure));
+    } finally {
+      setBusyUserId(null);
+    }
+  }
+
+  return (
+    <main className={`${appPageClassName} discovery-page`}>
+      <AppHeader />
+
+      <div className="discovery-content">
+        <section className="discovery-intro" aria-labelledby="discovery-title">
+          <div className="discovery-intro-copy">
+            <p className="discovery-eyebrow">
+              <Compass size={15} aria-hidden="true" />
+              Votre prochaine rencontre
+            </p>
+            <h1 id="discovery-title">
+              Découvrez vos <span>affinités.</span>
+            </h1>
+            <p>
+              Des personnes à découvrir, sans pression. Prenez le temps de voir
+              si le courant passe.
+            </p>
+          </div>
+          <Link
+            className="discovery-preferences-link"
+            to="/onboarding/preferences"
+          >
+            <span className="discovery-preferences-icon">
+              <SlidersHorizontal size={19} aria-hidden="true" />
+            </span>
+            <span>
+              <strong>Vos préférences</strong>
+              <small>Des suggestions qui vous ressemblent</small>
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </section>
+
+        <div className="discovery-layout">
+          <aside className="discovery-sidebar">
+            <section className="discovery-guidance-card">
+              <span className="discovery-guidance-icon">
+                <Sparkles size={18} aria-hidden="true" />
+              </span>
+              <h2>À votre rythme</h2>
+              <p>
+                Un profil vous intrigue ? Faites le premier pas. La conversation
+                commence quand l’envie est partagée.
+              </p>
+              <Link to="/security">
+                Nos conseils de confiance
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </section>
+          </aside>
+
+          <section className="discovery-results" aria-labelledby="discovery-results-title">
+            <div className="discovery-results-heading">
+              <div>
+                <p className="discovery-results-kicker">Les profils</p>
+                <h2 id="discovery-results-title">À découvrir</h2>
+              </div>
+              <p className="discovery-result-count" aria-live="polite">
+                {total === null
+                  ? "Suggestions pour vous"
+                  : `${total} ${total === 1 ? "profil" : "profils"} suggéré${total === 1 ? "" : "s"}`}
+              </p>
+            </div>
+
+            {notice && (
+              <p className="discovery-feedback" role="status">
+                {notice}
+              </p>
+            )}
+            {actionError && (
+              <p className="discovery-feedback is-error" role="alert">
+                {actionError}
+              </p>
+            )}
+
+            {error ? (
+              <div className="discovery-state discovery-state-error" role="alert">
+                <p>{error}</p>
+                <button
+                  className={outlineButtonClassName}
+                  type="button"
+                  onClick={() => {
+                    if (profiles.length > 0) {
+                      setError(null);
+                      void loadMore();
+                    } else {
+                      void loadProfiles();
+                    }
+                  }}
+                >
+                  <RefreshCw size={15} aria-hidden="true" />
+                  Réessayer
+                </button>
+              </div>
+            ) : loading ? (
+              <div className="discovery-state" role="status">
+                <span className="discovery-loading-dot" />
+                Recherche de profils…
+              </div>
+            ) : profiles.length === 0 ? (
+              <div className="discovery-state discovery-empty-state">
+                <span className="discovery-empty-icon">
+                  <Heart size={23} aria-hidden="true" />
+                </span>
+                <h3>De nouvelles rencontres arrivent bientôt</h3>
+                <p>
+                  Nous n’avons pas de profil à vous proposer pour le moment.
+                  Revenez un peu plus tard.
+                </p>
+                <button
+                  className={outlineButtonClassName}
+                  type="button"
+                  onClick={() => void loadProfiles()}
+                >
+                  <RefreshCw size={15} aria-hidden="true" />
+                  Actualiser
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="discovery-profile-grid">
+                  {profiles.map((profile) => (
+                    <ProfileCard
+                      key={profile.userId}
+                      profile={profile}
+                      busy={busyUserId === profile.userId}
+                      onLike={() => void handleAction(profile, "LIKED")}
+                      onSkip={() => void handleAction(profile, "SKIPPED")}
+                      onRequest={() => void handleAction(profile, "REQUEST")}
+                    />
+                  ))}
+                </div>
+                {hasMore && (
+                  <button
+                    className={`${outlineButtonClassName} discovery-load-more`}
+                    type="button"
+                    onClick={() => void loadMore()}
+                    disabled={loadingMore}
+                  >
+                    {loadingMore ? "Chargement…" : "Voir plus de profils"}
+                    {!loadingMore && <ArrowRight size={15} aria-hidden="true" />}
+                  </button>
+                )}
+              </>
+            )}
+          </section>
+        </div>
+      </div>
+
+      <footer className={appFooterClassName}>
+        YAMOH · Des rencontres qui ont du sens. 21 ans et plus.
+      </footer>
     </main>
   );
 }

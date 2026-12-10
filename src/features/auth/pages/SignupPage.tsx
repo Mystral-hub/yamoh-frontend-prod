@@ -1,4 +1,4 @@
-import { Heart, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, Heart, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import SignupForm from "../components/SignupForm";
 import "./SignupPage.css";
@@ -16,7 +16,7 @@ export default function SignupPage() {
           </Link>
 
           <div className="signup-intro-copy">
-            <p className="signup-eyebrow">
+            <p className="signup-eyebrow editorial-kicker">
               <Sparkles size={14} />
               DES RENCONTRES QUI ONT DU SENS
             </p>
@@ -46,7 +46,7 @@ export default function SignupPage() {
 
         <section className="signup-form-panel" aria-labelledby="signup-title">
           <div className="signup-form-heading">
-            <p className="signup-form-kicker">VOTRE HISTOIRE, À VOTRE RYTHME</p>
+            <p className="signup-form-kicker editorial-kicker">VOTRE HISTOIRE, À VOTRE RYTHME</p>
             <h2 id="signup-title">Créer mon compte</h2>
             <p>Quelques informations pour faire le premier pas.</p>
           </div>
@@ -60,6 +60,10 @@ export default function SignupPage() {
             En créant un compte, vous acceptez nos conditions d’utilisation et
             notre politique de confidentialité.
           </p>
+          <Link className="signup-back-link" to="/">
+            <ArrowLeft size={15} />
+            Retour à l’accueil
+          </Link>
         </section>
       </div>
     </main>

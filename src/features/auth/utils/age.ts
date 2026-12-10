@@ -12,23 +12,23 @@ export function isAtLeast21(
     return false;
   }
 
-  const age = currentDate.getUTCFullYear() - birthDate.getUTCFullYear();
+  const age = currentDate.getFullYear() - birthDate.getUTCFullYear();
   if (age !== 21) return age > 21;
 
-  const currentMonth = currentDate.getUTCMonth();
+  const currentMonth = currentDate.getMonth();
   const birthMonth = birthDate.getUTCMonth();
   return (
     currentMonth > birthMonth ||
     (currentMonth === birthMonth &&
-      currentDate.getUTCDate() >= birthDate.getUTCDate())
+      currentDate.getDate() >= birthDate.getUTCDate())
   );
 }
 
 export function maximumDateOfBirth(currentDate = new Date()): string {
-  const year = currentDate.getUTCFullYear() - 21;
-  const month = currentDate.getUTCMonth();
+  const year = currentDate.getFullYear() - 21;
+  const month = currentDate.getMonth();
   const day = Math.min(
-    currentDate.getUTCDate(),
+    currentDate.getDate(),
     new Date(Date.UTC(year, month + 1, 0)).getUTCDate(),
   );
 

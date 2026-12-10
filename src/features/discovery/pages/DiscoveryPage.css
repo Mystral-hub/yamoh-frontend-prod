@@ -1,0 +1,565 @@
+.discovery-page {
+  min-height: 100vh;
+  background: #fffdf9;
+}
+
+.discovery-content {
+  width: min(calc(100% - 32px), 1280px);
+  margin: 0 auto;
+  padding: 27px 0 42px;
+}
+
+.discovery-intro {
+  display: flex;
+  min-height: 176px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 25px clamp(22px, 4vw, 48px);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 202, 54, 0.18), transparent 28rem),
+    #fff8ef;
+}
+
+.discovery-intro-copy {
+  max-width: 610px;
+}
+
+.discovery-eyebrow,
+.discovery-results-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 9px;
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.discovery-eyebrow svg {
+  color: #c18100;
+}
+
+.discovery-intro h1 {
+  margin: 0;
+  color: #241e20;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 850;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.discovery-intro h1 span {
+  color: var(--color-primary);
+}
+
+.discovery-intro-copy > p:last-child {
+  max-width: 510px;
+  margin: 12px 0 0;
+  color: #685f5a;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.discovery-preferences-link {
+  display: flex;
+  min-width: 260px;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid rgba(135, 93, 0, 0.12);
+  border-radius: 14px;
+  background: #ffca36;
+  color: #39280b;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.discovery-preferences-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(89, 61, 0, 0.12);
+}
+
+.discovery-preferences-link > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+
+.discovery-preferences-link strong {
+  font-size: 0.77rem;
+}
+
+.discovery-preferences-link small {
+  color: #604d2d;
+  font-size: 0.62rem;
+}
+
+.discovery-preferences-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--color-primary);
+}
+
+.discovery-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.discovery-guidance-card {
+  position: sticky;
+  top: 20px;
+  padding: 19px 16px;
+  border: 1px solid #eee6da;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.discovery-guidance-icon,
+.discovery-empty-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 13px;
+  background: #fff0c4;
+  color: var(--color-primary);
+}
+
+.discovery-guidance-card h2 {
+  margin: 14px 0 0;
+  color: #292224;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.discovery-guidance-card p {
+  margin: 8px 0 14px;
+  color: #6d6460;
+  font-size: 0.69rem;
+  line-height: 1.65;
+}
+
+.discovery-guidance-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-primary);
+  font-size: 0.64rem;
+  font-weight: 750;
+}
+
+.discovery-results {
+  min-width: 0;
+}
+
+.discovery-results-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 14px;
+}
+
+.discovery-results-kicker {
+  margin-bottom: 4px;
+  color: #9a6a17;
+  font-size: 0.57rem;
+}
+
+.discovery-results-heading h2 {
+  margin: 0;
+  color: #272123;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+
+.discovery-result-count {
+  margin: 0 0 3px;
+  color: #716865;
+  font-size: 0.66rem;
+}
+
+.discovery-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 15px;
+}
+
+.discovery-profile-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ece6dc;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(44, 32, 27, 0.045);
+  transition: transform 170ms ease, box-shadow 170ms ease;
+}
+
+.discovery-profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(44, 32, 27, 0.1);
+}
+
+.discovery-profile-photo {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #fff1c8;
+}
+
+.discovery-profile-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.discovery-photo-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background:
+    radial-gradient(circle at 75% 15%, rgba(255, 202, 54, 0.72), transparent 38%),
+    #f6eee3;
+  color: var(--color-primary);
+}
+
+.discovery-photo-placeholder span {
+  color: #6d4a3e;
+  font-family: var(--font-editorial);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.discovery-intent-badge {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #ffca36;
+  color: #39280b;
+  font-size: 0.57rem;
+  font-weight: 800;
+  box-shadow: 0 3px 9px rgba(40, 30, 20, 0.12);
+}
+
+.discovery-profile-details {
+  padding: 12px;
+}
+
+.discovery-profile-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.discovery-profile-heading h3 {
+  min-width: 0;
+  margin: 0;
+  color: #292224;
+  font-size: 0.91rem;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+
+.discovery-profile-heading h3 span {
+  color: #706662;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.discovery-profile-heading p {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  color: #716865;
+  font-size: 0.57rem;
+}
+
+.discovery-profile-heading p svg {
+  color: var(--color-primary);
+}
+
+.discovery-profile-profession {
+  margin: 5px 0 0;
+  color: #766b64;
+  font-size: 0.63rem;
+}
+
+.discovery-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.discovery-interests span {
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #f7f1e7;
+  color: #5f5146;
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.discovery-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.discovery-icon-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e8dfd3;
+  border-radius: 10px;
+  background: #fff;
+  color: #756a62;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.discovery-icon-button:hover:not(:disabled) {
+  background: #fff0c4;
+  color: var(--color-primary);
+}
+
+.discovery-like-button {
+  color: var(--color-primary);
+}
+
+.discovery-icon-button:disabled,
+.discovery-request-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.discovery-request-button {
+  min-width: 0;
+  min-height: 34px;
+  flex: 1;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  font-size: 0.58rem;
+  white-space: nowrap;
+}
+
+.discovery-feedback {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #cce8d9;
+  border-radius: 10px;
+  background: #f2faf4;
+  color: #246548;
+  font-size: 0.69rem;
+}
+
+.discovery-feedback.is-error {
+  border-color: #ebc8ce;
+  background: #fff6f6;
+  color: #9c273d;
+}
+
+.discovery-state {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 25px;
+  border: 1px solid #ece6dc;
+  border-radius: 15px;
+  background: #fff;
+  color: #716865;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.discovery-state-error {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.discovery-state-error p {
+  margin: 0;
+}
+
+.discovery-empty-state h3 {
+  margin: 2px 0 0;
+  color: #292224;
+  font-size: 1rem;
+}
+
+.discovery-empty-state p {
+  max-width: 390px;
+  margin: 0 0 2px;
+  font-size: 0.69rem;
+  line-height: 1.6;
+}
+
+.discovery-empty-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+}
+
+.discovery-loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 5px #f4e3df;
+  animation: discovery-pulse 1.2s ease-in-out infinite;
+}
+
+.discovery-load-more {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 18px auto 0;
+  background: #fff;
+  color: var(--color-primary);
+}
+
+@keyframes discovery-pulse {
+  50% {
+    transform: scale(0.82);
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 1050px) {
+  .discovery-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .discovery-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .discovery-content {
+    width: min(calc(100% - 28px), 620px);
+    padding-top: 16px;
+  }
+
+  .discovery-intro {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 23px 20px;
+    border-radius: 17px;
+  }
+
+  .discovery-preferences-link {
+    min-width: 0;
+  }
+
+  .discovery-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 17px;
+  }
+
+  .discovery-guidance-card {
+    position: static;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 11px;
+    padding: 13px;
+  }
+
+  .discovery-guidance-icon {
+    grid-row: span 2;
+  }
+
+  .discovery-guidance-card h2 {
+    margin: 0;
+    font-size: 0.79rem;
+  }
+
+  .discovery-guidance-card p {
+    margin: 3px 0 0;
+    font-size: 0.62rem;
+  }
+
+  .discovery-guidance-card > a {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+
+  .discovery-profile-photo {
+    height: 200px;
+  }
+}
+
+@media (max-width: 601px) {
+  .discovery-page {
+    padding-bottom: 74px;
+  }
+}
+
+@media (max-width: 520px) {
+  .discovery-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .discovery-profile-photo {
+    height: clamp(230px, 68vw, 320px);
+  }
+
+  .discovery-results-heading {
+    align-items: center;
+  }
+
+  .discovery-result-count {
+    max-width: 110px;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-loading-dot {
+    animation: none;
+  }
+
+  .discovery-profile-card,
+  .discovery-preferences-link {
+    transition: none;
+  }
+}

@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Check } from "lucide-react";
-import { appImages } from "../../../config/images";
+import { Check, UserRound } from "lucide-react";
 import AppHeader from "../../../components/layout/AppHeader";
 import {
   appContentClassName,
@@ -116,7 +115,7 @@ export default function ProfilePage() {
       <AppHeader />
       <div className={`${appContentClassName} max-w-280`}>
         {!ownProfile && <Link to="/discovery" className={`${outlineButtonClassName} mb-5.5 text-[0.72rem]`}>← Retour aux découvertes</Link>}
-        {ownProfile && <h1 className="mb-1 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-primary max-[601px]:text-[1.7rem]">Mon profil</h1>}
+        {ownProfile && <h1 className="mb-1 text-[2rem] leading-[1.2] tracking-[-0.035em] text-yamoh-ink max-[601px]:text-[1.7rem]">Mon profil</h1>}
         {ownProfile && <p className="mb-5.5 text-[0.82rem] text-[#746b71]">Voici ce que les autres membres découvrent de vous.</p>}
 
         {ownProfile && isLoading && (
@@ -132,23 +131,32 @@ export default function ProfilePage() {
         {(!ownProfile || (!isLoading && !loadError && profile)) && (
           <section className="grid grid-cols-[360px_minmax(0,1fr)] gap-10 max-[835px]:grid-cols-[280px_minmax(0,1fr)] max-[601px]:grid-cols-1">
             <div>
-              <img className="h-90 w-full rounded-xl object-cover object-center max-[601px]:h-[280px]" src={appImages.profile.portrait.src} alt={appImages.profile.portrait.alt} />
+              <div
+                className="flex h-90 w-full flex-col items-center justify-center gap-2 rounded-xl bg-[#fff1c8] text-yamoh-primary max-[601px]:h-[280px]"
+                role="img"
+                aria-label={`Photo non disponible pour ${name}`}
+              >
+                <UserRound size={76} strokeWidth={1.2} aria-hidden="true" />
+                <span className="font-serif text-[1.7rem] font-semibold">
+                  {name.slice(0, 1).toLocaleUpperCase("fr-FR")}
+                </span>
+              </div>
               {ownProfile ? (
                 <p className="my-2.5 text-[0.68rem] text-[#746b71]">Photo principale · 1 / 3</p>
               ) : <span className="my-2.5 inline-flex items-center gap-1 text-[0.68rem] text-[#347e5d]"><Check size={14} /> Profil vérifié</span>}
             </div>
 
             <div>
-              <h2 className="mb-3 text-[1.75rem] text-yamoh-primary">{name} · {age} ans · {city}</h2>
+              <h2 className="mb-3 text-[1.75rem] text-yamoh-ink">{name} · {age} ans · {city}</h2>
               {ownProfile && profile?.bio && (
                 <p className="mb-4.5 text-[0.78rem] text-[#746b71]">{profile.bio}</p>
               )}
               {!ownProfile && (
                 <>
                   <div className="mb-4.5 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-yamoh-primary-soft px-2.5 py-1.5 text-[0.68rem] font-bold text-yamoh-primary">Voyages</span>
-                    <span className="rounded-full bg-yamoh-primary-soft px-2.5 py-1.5 text-[0.68rem] font-bold text-yamoh-primary">Musique</span>
-                    <span className="rounded-full bg-yamoh-primary-soft px-2.5 py-1.5 text-[0.68rem] font-bold text-yamoh-primary">Lecture</span>
+                    <span className="rounded-full bg-[#fff8e8] px-2.5 py-1.5 text-[0.68rem] font-bold text-[#51484e]">Voyages</span>
+                    <span className="rounded-full bg-[#fff8e8] px-2.5 py-1.5 text-[0.68rem] font-bold text-[#51484e]">Musique</span>
+                    <span className="rounded-full bg-[#fff8e8] px-2.5 py-1.5 text-[0.68rem] font-bold text-[#51484e]">Lecture</span>
                   </div>
                   <h3 className="mb-1.25 mt-4 text-[0.9rem] text-[#342c31]">À propos</h3>
                   <p className="mb-2 text-[0.78rem] text-[#746b71]">J'aime découvrir de nouvelles cultures, les longues discussions et partager de bons moments.</p>
